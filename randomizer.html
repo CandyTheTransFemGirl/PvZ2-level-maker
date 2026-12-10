@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PvZ2 level randomizer</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="randombg.js"></script>
+    <style>
+        .level-preview {
+            border: 2px solid #333;
+            padding: 10px;
+            width: 300px;
+            margin: 10px;
+        }
+        .level-preview .variable {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            border-bottom: 1px solid #333;
+        }
+        .variable-name {
+            font-weight: bold;
+        }
+        .variable-value {
+            text-align: right;
+        }
+        #zombieSelectionModal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4);
+        }
+        #zombieSelectionContent {
+            background-color: #fefefe;
+            margin: 15% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-height: 60%;
+            overflow-y: auto;
+        }
+        .zombie-checkbox {
+            margin: 5px;
+        }
+        .zombie-category {
+            margin-bottom: 15px;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 10px;
+        }
+        .zombie-category h3 {
+            margin-top: 0;
+        }
+        a {
+            color: cyan;
+        }
+        a:hover {
+            color: #685426;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="snackbar">Some text some message..</div>
+    <div id="div1" class="filename-container">
+        <label>Filename: </label><select id="filename"></select>
+        <input style="width: 40px;" value="1" type="number" min="1" max="40" id="levelnum">
+        .json<br>
+        <button id="Copy" onclick="copyCode()">Copy</button>
+        or
+        <button id="buttonA" onclick="startDownload()">Download</button>
+        <br>
+        <!-- <button>Refresh level</button> -->
+        <div id="discordReminder" style="text-align: center; margin-top: 20px;">
+            <p>Don't forget to join our <a href="https://discord.gg/PkKZV2heCP" target="_blank">Discord server</a> to report bugs or suggest features</p>
+            <p>Or go to <a href="https://compassionate-cylinder-792552.framer.app/">this survey</a> </p>
+            <a href="levelRepository.html">check out the level repository</a>
+        </div>
+    </div>
+
+    <a href="loadObjects.html" id="redirect"></a>
+
+    <h4><a id="home" href="index.html">Home page</a></h4>
+    <script src="randomizer.js"></script>
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+    let stageData = localStorage.getItem('stages');
+    let select = document.getElementById('filename');
+    let levelnum = document.getElementById('levelnum');
+    select.innerHTML = ''; // Clear existing options
+
+    if (stageData) {
+        if (stageData.includes(',')) {
+            let items = stageData.split(',').map(item => item.trim());
+            items.forEach(item => {
+                let option = document.createElement('option');
+                option.value = item;
+                option.textContent = item;
+                select.appendChild(option);
+            });
+        }
+    }
+
+    // Set Egypt as default if output is empty
+    let output = localStorage.getItem('output');
+    if (!output) {
+        output = 'Egypt1';
+        localStorage.setItem('output', output);
+    }
+
+    // Set select.value to part before digit, levelnum.value to digit part
+    const match = output.match(/^([^\d]*)(\d*)/);
+    if (match) {
+        select.value = match[1] || 'Egypt';
+        levelnum.value = match[2] || '1';
+    } else {
+        select.value = 'Egypt';
+        levelnum.value = '1';
+    }
+
+    select.addEventListener('change', function() {
+        localStorage.setItem('output', `${select.value}${levelnum.value}`);
+    });
+    levelnum.addEventListener('change', function() {
+        localStorage.setItem('output', `${select.value}${levelnum.value}`);
+    });
+
+    // Copy button functionality
+    window.copyCode = function() {
+        const skeleton = sessionStorage.getItem('skeleton');
+        if (skeleton) {
+            let prettySkeleton;
+            try {
+                prettySkeleton = JSON.stringify(JSON.parse(skeleton), null, 2);
+            } catch (e) {
+                prettySkeleton = skeleton; // fallback if not valid JSON
+            }
+            navigator.clipboard.writeText(prettySkeleton);
+            showSnackbar('Level copied to clipboard! Refresh the page for another level.');
+        } else {
+            showSnackbar('Something went wrong.');
+        }
+    };
+
+    // Download button functionality
+    window.startDownload = function() {
+        const skeleton = sessionStorage.getItem('skeleton');
+        const output = localStorage.getItem('output') || 'Egypt1';
+        if (skeleton) {
+            let prettySkeleton;
+            try {
+                prettySkeleton = JSON.stringify(JSON.parse(skeleton), null, 2);
+            } catch (e) {
+                prettySkeleton = skeleton; // fallback if not valid JSON
+            }
+            const blob = new Blob([prettySkeleton], {type: 'application/json'});
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = output + '.json';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(link.href);
+            showSnackbar('Level downloaded! Refresh the page for another level.');
+        } else {
+            showSnackbar('Something went wrong.');
+        }
+    };
+
+    // Snackbar function
+    function showSnackbar(message) {
+        var snackbar = document.getElementById('snackbar');
+        snackbar.textContent = message;
+        snackbar.className = 'show';
+        setTimeout(function() {
+            snackbar.className = snackbar.className.replace('show', '');
+        }, 3000);
+    }
+});</script>
+</body>
+
+</html>
