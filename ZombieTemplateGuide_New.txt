@@ -1,0 +1,414 @@
+TEMPLATES GUIDE
+
+
+You can ignore this if you are new to level making and custom zombie code.
+
+These are for adding custom zombies and grid item in levels without ZombieTypes/GriditemTypes code, this allowed you to add custom zombies/grid item without the annoying typename restriction (spawn custom zombie through other custom zombie, portal, initial level placement,...).
+
+Templates use zombie/grid item name_template_X (X being 1-25 depend on the template) for the typename and ZombieTypes/GriditemTypes aliase and the props aliases (zombie/grid item)TemplateXProps (except for zombot, portal and special template). Example being healer_template_1 and HealerTemplate1Props (make sure the X is the same for both the props and typename).
+
+When adding the property code for a zombie/grid item, make sure the name of it is what is specified above. Afterward, you'll have to put the property code in the extra code section of ELM. After that, it will be implemented fully. If there's no proper resources, make sure to add them manually into the level or use advanced settings section in elm settings.
+
+Note that you need to spawn this like a normal zombie/grid item not a custom one (no @ behind the name), you can't change the zombie/grid item aliases . You can't change zombie popanim.
+
+Example:
+Zombie: basic_template_1
+		{
+			"aliases": [
+				"BasicTemplate1Props"
+			],
+			"objclass": "ZombiePropertySheet",
+			"objdata": {
+				"ArtCenter": {
+					"x": 90,
+					"y": 125
+				},
+				"AttackRect": {
+					"mHeight": 95,
+					"mWidth": 20,
+					"mX": 15,
+					"mY": 0
+				},
+				"EatDPS": 100,
+				"GroundTrackName": "ground_swatch",
+				"HitRect": {
+					"mHeight": 95,
+					"mWidth": 32,
+					"mX": 10,
+					"mY": 10
+				},
+				"Hitpoints": 190,
+				"ShadowOffset": {
+					"x": 5,
+					"y": 0,
+					"z": 1.4
+				},
+				"Speed": 0.185
+			}
+		},
+		{
+			"aliases": [
+				"InitialZombie"
+			],
+			"objclass": "InitialZombieProperties",
+			"objdata": {
+				"InitialZombiePlacements": [
+					{
+						"GridX": 0,
+						"GridY": 0,
+						"TypeName": "basic_template_1"
+					}
+				]
+			}
+		},
+		{
+			"aliases": [
+				"Wave"
+			],
+			"objclass": "SpawnZombiesJitteredWaveActionProps",
+			"objdata": {
+				"Zombies": [
+					{
+						"Type": "RTID(basic_template_1@ZombieTypes)"
+					}
+				]
+			}
+		},
+
+Grid Item: crater_template_1
+		{
+			"aliases": [
+				"CraterTemplate1Props"
+			],
+			"objclass": "GridItemCraterProps",
+			"objdata": {
+				"Height": "ground",
+				"PlantingRestrictions": {
+					"BlockedPlantingReason": "PLANTING_NOT_ON_CRATERS",
+					"List": [],
+					"ListType": "includelist"
+				},
+				"PopAnim": "POPANIM_EFFECTS_CRATER",
+				"PopAnimRenderOffset": {
+					"x": 96,
+					"y": 125
+				}
+			}
+		},
+		{
+			"aliases": [
+				"InitialGridItem"
+			],
+			"objclass": "InitialGridItemProperties",
+			"objdata": {
+				"InitialGridItemPlacements": [
+					{
+						"GridX": 0,
+						"GridY": 0,
+						"TypeName": "crater_template_1"
+					}
+				]
+			}
+		},
+		{
+			"aliases": [
+				"GridSpawn"
+			],
+			"objclass": "SpawnGravestonesWaveActionProps",
+			"objdata": {
+				"GravestonePool": [
+					{
+						"Count": 1,
+						"Type": "RTID(crater_template_1@GridItemTypes)"
+					}
+				],
+				"SpawnPositionsPool": [
+					{
+						"mX": 0,
+						"mY": 0
+					}
+				],
+				"SpawnEffectAnimID": "",
+				"SpawnSoundID": "",
+				"DisplacePlants": true,
+				"RandomPlacement": true,
+				"ShakeScreen": false,
+				"GridClassesToDestroy": []
+			}
+		},
+
+These are the available zombie and grid name (with their popanim), any other zombie and grid item outside this list don't have template. There are some other special template as well:
+
+
+**Zombies**
+
+Note:
+• healer_template_(3/9/10/11) die to Shrinking Violet 
+
+• caketank_template_(1-15), cardio_template_(1-15), caesar_template_(1-20), zmech_template_(1-15), bass_template_(1-10), carnivalhat_template_(1-10), zombotany_template_(5/6/13/18/28), template_gargantuar and zombossmech_template_(worldname) don't fall in Assault Airspace.
+
+• imp_template_(1-15), imptwin_template_(1-10), superfan_template_(1/2/5-6), healer_template_(3/9/10/11), hunter_template_(9/10), zombotany_template_(21-25) get abducted instantly by Saucer Squash.
+
+• caketank_template_(9/10), magician_template_(7/8), zmech_template_(1-7), caesar_template_(5/6/7), cardio_template_(1-5), bass_template_(1-10), shield_template_(1-10), footballmech_template_(1-10), yeti_template_(1-7), cannon_template_(1-10), battleplane_template_(1-10), gargantuar_template_(9-15), hunter_template_(11/12/13), barrel_template_(1-10) take extra damage from Acid Lemon.
+
+• zmech_template_(1-5), bass_template_(1-10), shield_template_(1-10), footballmech_template_(1-10), battleplane_template_(1-10), yeti_template_(1-6), gargantuar_template_(9/10) stunned by E.M.Peach.
+
+• caketank_template_(11-15), zmech_template_(11-15), cardio_template_(11-15), caesar_template_(18/19/20), healer_template_(12-15), template_gargantuar don't arced Lightning Reed and Electric Peashooter attacks.
+
+• basic_template_(11-15), healer_template_(10/11), magician_template_(7/8), weaselhoarder_template_(9/10), boombox_template_(1-4), shield_template_(1-10), footballmech_template_(1-10), yeti_template_(1-6), gargantuar_template_(9/10), battleplane_template_(1-10), electric_template_(1-10), rocket_template_(1-10), zombotany_template_(5/6/13/18/28) get healed by Repair Station.
+
+• magician_template_(7/8), shield_template_(1-10), footballmech_template_(1-10), battleplane_template_(1-10), yeti_template_(1-6), barrel_template_(1-10), fisherman_template_(1-10), superfan_template_(3/4), gargantuar_template_(9/10) can't be healed by Healer Zombie and his staff.
+
+• bug_template_(1-10) , servant_template_(7/8) can't be pulled by Nispaereo.
+
+• footballmech_template_(3/4/5) head get pulled by Magnet Shroom.
+
+
+
+basic (1-3: Charred - ZombieBasic, 4-6: Lost City - ZombieLostCityBasic, 7-10: Steam Back - ZombieBasic, 11: Bassloid - ZombieBasic, 12: Bassist - ZombieBasic, 13-15: Assault Airspace - ZombieSkyCityBasic)
+basic_template_(1-15) / BasicTemplate(1-15)Props
+
+imp (1-3: Dino - ZombieFutureImp, 4-6: Birthday - ZombieFutureImp, 7-10: Harvest - ZombieFutureImp, 11-13: Roman - ZombieRomanImp, 14-15: Steam Back - ZombieFutureImp, 16-17: Queen Imp - ZombieFairytaleImpQueen, 18-20: Card Queen Imp - ZombieFairytaleImpQueen)
+imp_template_(1-20) / ImpTemplate(1-20)Props
+
+healer (1: Healer, 2: Pterry, 3: Eggstealer, 4: Reanimator, 5: Children Basic, 6: Children Basic Armor, 7: Children Flag, 8: Harvest Pterry, 9: Harvest Eggstealer, 10: Repair Imp, 11: Brainiac, 12-15: Dummy)
+healer_template_(1-15) / HealerTemplate(1-15)Props
+
+caketank (1-3: Caketank, 4-6: Feastivus Caketank, 7-8: 15th Caketank, 9-10: Zombert Arcade Machine, 11-15: Dummy)
+caketank_template_(1-15) / CaketankTemplate(1-15)Props
+
+barrel (1-3: Pirate, 4-6: Holiday, 7-10: Powder Keg)
+barrel_template_(1-10) / BarrelTemplate(1-10)Props
+
+consultant
+consultant_template_(1-10) / ConsultantTemplate(1-10)Props
+
+hunter (1-2: Hunter, 3-4: Shellshocked, 5-6: Chief, 7-8: Feastivus Hunter, 9-10: Children Captain, 11-13: Lion Dancer, 14: Wine Taster, 15: Noble Woman)
+hunter_template_(1-10) / HunterTemplate(1-10)Props
+
+magician (1: Magician, 2: Hailstorm, 3: Dark Summoner, 4: Moneytree, 5: Birthday Magician, 6: Toymaker Troglobite, 7-8: Hero-tron, 9-10: Professor Brainstorm)
+magician_template_(1-10) / MagicianTemplate(1-10)Props
+
+zmech (1-5: ZMech, 6-7: Shikaisen Pot, 8-10: Wealth God, 11-15: Dummy)
+zmech_template_(1-15) / ZmechTemplate(1-15)Props
+
+caesar (1-4: Caesar, 5-7: Mechanic, 8-10: Zombert, 11-13: Elder Hailstorm, 14-15: Backward Elder Hailstorm, 16-17: Card Queen Imp, 18-20: Dummy)
+caesar_template_(1-20) / CaesarTemplate(1-20)Props
+
+cardio (1-5: Cardio, 6-7: Plantagenet Princess, 8-10: Team Mascot Imp, 11-15: Dummy)
+cardio_template_(1-15) / CardioTemplate(1-15)Props
+
+hamsterball
+hamsterball_template_(1-10) / HamsterballTemplate(1-10)Props
+
+imptwin (1-2: Carnival, 3-4: Teddy Imp, 5-6: Lunar, 7-8: Harvest, 9-10: Sportzball)
+imptwin_template_(1-10) / ImptwinTemplate(1-10)Props
+
+bug (1-2: Lost City, 3-4: Summer, 5-6: Children Balloon, 7-8: Ghost, 9-10: Lost City)
+bug_template_(1-10) / BugTemplate(1-10)Props
+
+weaselhoarder (1-2: Default, 3-4: Veteran, 5-6: Immorticia, 7-8: Impfinity, 9-10: Furnace)
+weaselhoarder_template_(1-10) / WeaselhoarderTemplate(1-10)Props
+
+octopus (1-5: Beach, 6-10: Halloween)
+octopus_template_(1-10) / OctopusTemplate(1-10)Props
+
+bass (1-5: Hero Bassloid, 6-10: Bassist)
+bass_template_(1-10) / BassTemplate(1-10)Props
+
+boombox (1-2: Nmt - ZombieEightiesBoombox, 3-4: Valentines - ZombieEightiesBoombox, 5-6: Magenta Skull - ZombieCrystalSkullVeteran, 7-8: Summer Ra - ZombieEightiesBoombox, 9-10: Nmt - ZombieEightiesBoombox)
+boombox_template_(1-10) / BoomboxTemplate(1-10)Props
+
+breakdancer (1-2: Nmt, 3-4: Halloween, 5-7: Space Dancer, 8-10: Stpatrick)
+breakdancer_template_(1-10) / BreakdancerTemplate(1-10)Props
+
+shield (1-3: Future - ZombieFutureProtector, 4-6: Food Fight - ZombieFutureProtector, 7-8: Porta Shield - ZombieFutureProtector, 9-10: ZACU Protector - ZombieSkyCityProtector)
+shield_template_(1-10) / ShieldTemplate(1-10)Props
+
+dove (1-2: Dove, 3-4: Magician Balloon, 5-7: Crow, 8-10: Parrotrousle)
+dove_template_(1-10) / DoveTemplate(1-10)Props
+
+fisherman (1-5: Beach, 6-10: Feastivus)
+fisherman_template_(1-10) / FishermanTemplate(1-10)Props
+
+footballmech (1-2: Future - ZombieMechFootball , 3-5: Carnie Teddy - ZombieChildrenToyCar, 6-10: Children - ZombieChildrenToyCar)
+footballmech_template_(1-10) / FootballmechTemplate(1-10)Props
+
+yeti (1-3: Default, 4-6: Holiday, 7-10: Robber)
+yeti_template_(1-10) / YetiTemplate(1-10)Props
+
+cannon (1-5: Pirate, 6-10: Carnival)
+cannon_template_(1-10) / CannonTemplate(1-10)Props
+
+superfan (1: Modern - ZombieModernSuperfanImp, 2: Bighead - ZombieBigHeadSuperfan, 3-4: Carnie Ball - ZombieCarnieBall, 5-6: Valentines - ZombieModernSuperfanImp, 7-8: Lunar - ZombieModernSuperfanImp, 9-10: Modern - ZombieModernSuperfanImp)
+superfan_template_(1-10) / SuperfanTemplate(1-10)Props
+
+gargantuar (1-2: Assault Airspace - ZombieSkyCityGargantuar, 3-4: Steam - ZombieEightiesGargantuar, 5-6: Stpatrick - ZombieEightiesGargantuar, 7-8: Iceage - ZombieEightiesGargantuar, 9-10: Foodfight - ZombieGargantuarMech, 11-15: Guardgantuar - ZombieFairytaleGargantuar)
+gargantuar_template_(1-15) / GargantuarTemplate(1-15)Props
+
+vendor (1-5: Bluebert, 6-10: Pinky)
+vendor_template_(1-10) / VendorTemplate(1-10)Props
+
+excavator (1-3: Excavator, 4-7: Pitchfork, 8-10: Halloween)
+excavator_template_(1-10) / ExcavatorTemplate(1-10)Props
+
+battleplane
+battleplane_template_(1-10) / BattleplaneTemplate(1-10)Props
+
+electric (1-5: Normal, 6-10: Veteran)
+electric_template_(1-10) / ElectricTemplate(1-10)Props
+
+rocket
+rocket_template_(1-10) / RocketTemplate(1-10)Props
+
+troglobite (1: Iceage - ZombieIceAgeTroglobite, 2: Arcade - ZombieIceAgeTroglobite, 3-4: Spring - ZombieIceAgeTroglobite, 5-6: Birthday - ZombieIceAgeTroglobite, 7-8: Feastivus - ZombieIceAgeTroglobite, 9-10: Medusa - ZombieRomanMedusa)
+troglobite_template_(1-10) / TroglobiteTemplate(1-10)Props
+
+carnivalhat
+carnivalhat_template_(1-10) / CarnivalhatTemplate(1-10)Props
+
+zombotany (1-2: Dark Ages - ZombieZombotanyShooterBase, 3-4: Harvest - ZombieZombotanyShooterBase, 5-6: Assault Airspace - ZombieZombotanyShooterBase, 7-8: Rift - ZombieZombotanyShooterBase, 9-10: Caliginous Carnival Basic/Conehead - ZombieZombotanyShooterBase, 11: Dark Ages - ZombieZombotanyGatling, 12: Harvest - ZombieZombotanyGatling, 13: Assault Airspace - ZombieZombotanyGatling, 14: Rift - ZombieZombotanyGatling, 15: Caliginous Carnival Buckethead - ZombieZombotanyGatling, 16: Dark Ages - ZombieZombotanyChip, 17: Harvest - ZombieZombotanyChip, 18: Assault Airspace - ZombieZombotanyChip, 19: Rift - ZombieZombotanyChip, 20: Caliginous Carnival Basic - ZombieZombotanyChip, 21-25: Imppear Zombotany - ZombieWeaselHoarder, 26: Dark Ages - ZombieZombotanyCatapultBase, 27: Harvest - ZombieZombotanyCatapultBase, 28: Assault Airspace - ZombieZombotanyCatapultBase, 29: Rift - ZombieZombotanyCatapultBase, 30: Caliginous Carnival Conehead - ZombieZombotanyCatapultBase)
+zombotany_template_(1-30) / ZombotanyTemplate(1-30)Props
+
+tombraiser (1-4: Tomb Raiser, 5-7: Armor Children Day Basic, 8-10: Sheep)
+tombraiser_template_(1-10) / TombraiserTemplate(1-10)Props
+
+juggler (1-3: Dark Ages, 4-6: Birthday, 7-9: Foodfight, 10: Dark Ages)
+juggler_template_(1-10) / JugglerTemplate(1-10)Props
+
+shikaisen
+shikaisen_template_(1-10) / ShikaisenTemplate(1-10)Props
+
+servant (1: Adept Maid Flag - ZombieWickedhermit, 2: Adept Red Maid Flag - ZombieWickedhermit, 3: Bell Maid - ZombieCarnieMagician, 4: Red Bell Maid - ZombieCarnieMagician, 5: Tea Server - ZombieWickedhermit, 6: Red Tea Server - ZombieWickedhermit, 7: Flying Maid - ZombieLostCityBug, 8: Flying Black Maid - ZombieLostCityBug, 9: Besom Maid - ZombieRiftJane, 10: Red Besom Maid - ZombieRiftJane)
+servant_template_(1-10) / ServantTemplate(1-10)Props
+
+wolf
+wolf_template_(1-10) / WolfTemplate(1-10)Props
+
+cavalry
+cavalry_template_(1-10) / CavalryTemplate(1-10)Props
+
+shield
+roman_shield_template_(1-3) / RomanShieldTemplate(1-3)Props
+
+top shield
+roman_shield_top_template_(1-3) RomanShieldTopTemplate(1-3)Props
+
+trojan (1-4: Wood Trojan, 5-7: Bronze Trojan, 8-10: Silver Trojan)
+trojan_template_(1-10) / TrojanTemplate(1-10)Props
+
+spear
+spear_template_(1-10) / SpearTemplate(1-10)Props
+
+creamofthecrop
+zoyboss_template_(1-10) / ZoybossTemplate(1-10)Props
+
+polevaulter (1-5: Modern Day, 6-10: Feastivus)
+polevaulter_template_(1-10) / PoleVaulterTemplate(1-10)Props
+
+screendoor (1-5: Screendoor, 6-10: Trashcan)
+screendoor_template_(1-10) / ScreenDoorTemplate(1-10)Props
+
+catapult
+catapult_template_(1-10) / CatapultTemplate(1-10)Props
+
+
+zombossmech
+zombossmech_template_(worldname) / ZombossmechTemplate(Worldname)Props
+
+worldname: egypt, pirate, cowboy, future, dark, beach, iceage, lostcity, eighties,dino, modern, holiday, steam, circus, skycity, market, fairytale
+
+Worldname: Egypt, Pirate, Cowboy, Future, Dark, Beach, IceAge, LostCity, Eighties, Dino, Modern, Holiday, Steam, Circus, SkyCity, Market, Fairytale
+
+modern - ZombieZombossMech_Egypt
+holiday - ZombieZombossMech_Eighties
+steam - ZombieZombossMech_Pirate
+skycity - ZombieZombossMech_SkyCity
+circus - ZombieZombossMech_Carnie, ZombieZombossMechCarnieProps
+market - ZombieZombossMech_Goon, ZombieZombossMechGoonProps
+fairytale - ZombieZombossMech_Hydra, ZombieZombossMechHydraProps
+
+
+**Special**
+This is use to modify the zombie spawn from hypno-shroom plantfood, the base zombie use ZombieGeneralCaesar class, to change the zombie spawn, use Caketank drop action to change the zombie. This template use Dummy anim. Then make a custom lawn with "StagePrefix": "template".
+
+template_gargantuar
+PlantFoodHypnoShroomZombieSummonerProps
+
+
+**Grid Item**
+
+entity_targeting (1-5: GridItemEntityTargeting, 6-10: GridItemEntityTargetingGround)
+entity_targeting_template_(1-10) / EntitytargetingTemplate(1-10)Props
+
+potion
+potion_template_(1-10) / PotionTemplate(1-10)Props
+
+crater
+crater_template_(1-10) / CraterTemplate(1-10)Props
+
+arcade
+arcade_template_(1-10) / ArcadeTemplate(1-10)Props
+
+projectile_traptile
+projectile_traptile_template_(1-10) / ProjectiletraptileTemplate(1-10)Props
+
+flame_traptile
+flame_traptile_template_(1-10) / FlametraptileTemplate(1-10)Props
+
+gravestone (1-2: GridItemGravestone, 3-7: GridItemGravestonePlantOnDestruction, 8-10: GridItemGravestoneZombieTimeSpawner)
+gravestone_template_(1-10) / GravestoneTemplate(1-10)Props
+
+portal
+zombieportal_blank_(1-15) / GridItemZombiePortal_Blank_(1-15)
+
+lilypad
+lilypad_template_(1-5) / LilypadTemplate(1-5)Props
+
+cloud
+cloud_template_(1-5) / CloudTemplate1Props
+
+puddle
+puddle_template_(1-5) / PuddleTemplate(1-5)Props
+
+plantgrave
+plantgrave_template_(1-10) / PlantGraveTemplate(1-10)Props
+
+timedgrave
+timedgrave_template_(1-10) / TimedGraveTemplate(1-10)Props
+
+tarotcard
+tarotcard_template_(1-10) / TarotCardTemplate(1-10)Props
+
+marketcardbox
+marketcardbox_template_(1-10) / MarketcardboxTemplate(1-10)Props
+
+markettable
+markettable_template_(1-10) / MarkettableTemplate(1-10)Props
+
+fairytalecard
+fairytalecard_template_(1-10) / FairytalecardTemplate(1-10)Props
+
+
+**Projectile**
+
+Note: Use for Puffapple reflecting list
+
+StraightTemplateProjectile(1_10)
+LobbedTemplateProjectile(1-10)
+StraightTemplateProjectilePF(1-10)
+LobbedTemplateProjectilePF(1-10)
+PineappleNoReflectTemplate(1-10)
+
+Note: Use for Parasol reflecting list
+
+JaneProjectileTemplate(1-10)
+
+Note: Use for Para-vator blocking list
+
+RiftExcavatorProjectileTemplate(1-10)
+
+Note: Use for Funhouse Mirrror Zombie reflecting list
+
+MirrorProjectileTemplate(1-10)
+

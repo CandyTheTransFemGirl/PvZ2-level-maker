@@ -1,0 +1,56 @@
+egypt_imp: Feline Frenzy!
+pirate_imp: Swab the Deck!
+west_bullrider: Rodeo Tournament!
+future_imp: Bot Swarm!
+dark_imp: Enlightnement! 
+dark_imp_dragon: Dragon's Spell
+beach_imp: Mermaid Magic!
+beach_greaser_imp/greaser_imp/summer_greaser_imp: Drop in Style!
+iceage_imp: Avalanche!
+lostcity_imp: Plane Dropoff!
+eighties_imp: Mosh Pit!
+dino_imp: Caveimps!
+dino_eggshell: Dinosaur's Eggs!
+tutorial_imp: Imp Rain!
+modern_superfanimp: Adoration Scourge!
+valentines_imp: Cupid's Arrow!
+valentines_superfanimp: Love in the Air!
+leprachaun_imp: Leprechauns!
+spring_imp: Egg Raid!
+birthday_imp: Pesky Presents!
+children_imp: Recess!
+childrensday_imp: Cub Club!
+summer_imp: Hot Dogs!
+bighead_imp: Crash Course!
+bighead_superfan: Big Bang!
+halloween_imp: Bridal Shower!
+hero_impfinity: Impfinity Clones!
+hero_neptuna: Heart of the Sea!
+foodfight_imp: Taco Tuesday!
+feastivus_imp: Sweater Swarm!
+holiday_imp: Santa's Little Helpers!
+zcorp_imp: Corporal Punishment!
+lunar_imp: Sheep Attack!
+lunar_superfanimp: Lunar Landing!
+harvest_imp: Feathery Frenzy!
+harvest_eggshell: Eggstravaganza!
+sportzball_imp: GOOOOOOOOOOOOOOOOOOOOOAL!
+(layer)_multplicity: Gremlins!
+steam_imp: Overtime!
+steam_back_imp: !nalP pukcaB
+steam_miner_coal: Shipment!
+carnie_imp_twins: Twinsanity!
+carnie_imp_split: Solo Performance!
+carnie_toy_ball: Bonus Balls!
+carnie_imp: Cannonballs!
+carnie_toy_gargantuar: Plastic Plunge!
+imppear_imp: Mysterious Origin!
+rift_sniffer_rain: Dangerous Whiff!
+rift_imp/rift_imp_wrench/rift_imp_sandwich: Lunch Break!
+rift_gargimp: Miniature Might!
+zcorp_racer (lol): Corporal Stunt!
+servant_imp/servant_black_imp/plantagenet_imp: Clean Up!
+fairytale_imp_hearts/fairytale_imp_diamonds/fairytale_imp_spades/fairytale_imp_clubs: Royal Flush!
+fairytale_imp: Retreat!
+fairytale_imp_armor1/fairytale_imp_armor2/fairytale_imp_armor4: Bad Piggies!
+multiple types of imps: Bag of Imps!

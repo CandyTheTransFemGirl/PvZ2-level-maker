@@ -1,0 +1,260 @@
+﻿This list contains all zombies compatible with I, Zombie, and any plants with I, Zombie counterparts as of RFL V1.5.0
+
+
+If you notice any errors with the list, ping me (@amario_alt) in #custom-levels-discussions
+
+
+Player's House + Modern Day Zombies
+
+
+Basic Zombie (izombie_tutorial): 25 Sun Cost
+Conehead Zombie (izombie_tutorial_armor1): 50 Sun Cost
+Buckethead Zombie (izombie_tutorial_armor2): 100 Sun Cost
+Brickhead Zombie(izombie_tutorial_armor4): 200 Sun Cost
+Flag Zombie (izombie_tutorial_flag_iz): 225 Sun Cost
+Rally Zombie (izombie_tutorial_flag_veteran_iz): 450 Sun Cost
+Imp (izombie_tutorial_imp_iz): 25 Sun Cost
+Gargantuar (izombie_tutorial_gargantuar_iz): 400 Sun Cost
+Newspaper Zombie (izombie_modern_newspaper): 150 Sun Cost
+Balloon Zombie (izombie_modern_balloon): 125 Sun Cost
+All-Star Zombie (izombie_modern_allstar): 225 Sun Cost
+Bungee Zombie (izombie_modern_bungee): 125 Sun Cost
+Disco Zombie (izombie_modern_disco): 250 Sun Cost
+Backup Dancer (izombie_modern_backupdancer): 25 Sun Cost
+Pole Vaulter Zombie (izombie_modern_polevaulter): 125 Sun Cost
+Screendoor Zombie (izombie_modern_screendoor): 100 Sun Cost
+Zomboni (izombie_modern_zomboni): 325 Sun Cost
+Catapult Zombie (izombie_modern_catapult): 150 Sun Cost
+
+Ancient Egypt Zombies
+
+
+Mummy Zombie (izombie_mummy): 25 Sun Cost
+Mummy Conehead (izombie_mummy_armor1): 50 Sun Cost
+Mummy Buckethead (izombie_mummy_armor2): 100 Sun Cost
+Pyramid-Head (izombie_mummy_armor4): 200 Sun Cost
+Flag Mummy Zombie (izombie_mummy_flag_iz): 225 Sun Cost
+Egypt Rally Zombie (izombie_mummy_flag_veteran_iz): 450 Sun Cost
+Ra Zombie (izombie_ra): 100 Sun Cost
+Camel Zombies (izombie_camel_onehump): 75 Sun Cost
+Explorer Zombie (izombie_mummy_explorer): 175 Sun Cost
+Torchlight Zombie (izombie_mummy_explorer_veterant): 350 Sun
+Pharaoh Zombie (izombie_mummy_pharaoh): 125 Sun Cost
+Mummified Gargantuar (izombie_egypt_gargantuar_iz): 400 Sun Cost
+Imp Mummy (izombie_egypt_imp_iz): 25 Sun Cost
+
+
+Pirate Seas Zombies
+
+
+Pirate Zombie (izombie_pirate): 25 Sun Cost
+Conehead Pirate (izombie_pirate_armor1): 50 Sun Cost
+Buckethead Pirate (izombie_pirate_armor2): 100 Sun Cost
+Barrelhead Zombie (izombie_pirate_armor4): 200 Sun Cost
+Flag Pirate Zombie (izombie_pirate_flag_iz): 225 Sun Cost
+Jolly Roger Zombie (izombie_pirate_flag_veteran_iz): 450 Sun Cost
+Swashbuckler Zombie (izombie_pirate_swashbuckler_iz): 25 Sun Cost
+Seagull Zombie (izombie_seagull): 50 Sun Cost
+Pelican Zombie (izombie_pelican): 75 Sun Cost
+Barrel Roller Zombie (izombie_barrelroller_iz): 175 Sun Cost
+Powder Keg Roller Zombie (izombie_barrelroller_explosive): 325 Sun Cost
+Imp Pirate Zombie (izombie_pirate_imp_iz): 25 Sun Cost
+Imp Cannon (izombie_cannon_iz): 175 Sun Cost
+Pirate Captain Zombie (izombie_pirate_captain): 200 Sun Cost
+Gargantuar Pirate (izombie_pirate_gargantuar_iz): 400 Sun Cost
+
+
+Wild West Zombies
+
+
+Cowboy Zombie (izombie_cowboy): 25 Sun Cost
+Conehead Cowboy (izombie_cowboy_armor1): 50 Sun Cost
+Buckethead Cowboy (izombie_cowboy_armor2): 100 Sun Cost
+Cart-Head Zombie (izombie_cowboy_armor4): 200 Sun Cost
+Flag Cowboy Zombie (izombie_cowboy_flag_iz): 225 Sun Cost
+Cowboy Rally Zombie (izombie_cowboy_flag_veteran_iz): 450 Sun Cost
+Prospector Zombie (izombie_prospector): 75 Sun Cost
+Pianist Zombie (izombie_piano or izombie_piano_nomusic): 175 Sun Cost
+Chicken Wrangler Zombie (izombie_chicken_farmer): 125 Sun Cost
+Chicken Zombie (izombie_chicken): 0 Sun Cost, 7.5s Recharge
+Zombie Bull (izombie_west_bull): 125 Sun Cost
+Rodeo Legend Zombie (izombie_west_bull_veteran): 250 Sun Cost
+Zombie Bull Rider (izombie_west_bullrider_iz): 25 Sun Cost
+Wild West Gargantuar (izombie_cowboy_gargantuar_iz): 400 Sun Cost
+
+
+Holiday Mashup Zombies
+
+
+Valenbrainz
+
+* Valenbrainz Zombie (izombie_valentines): 25 Sun Cost
+* Valenbrainz Conehead (izombie_valentines_armor1): 50 Sun Cost
+* Valenbrainz Buckethead (izombie_valentines_armor2): 100 Sun Cost
+* Valenbrainz Flag Zombie (izombie_valentines_flag_iz): 225 Sun Cost
+* Luv Zombie (izombie_valentines_balloon): 125 Sun Cost
+* Cupid Imp (izombie_valentines_imp_iz): 25 Sun Cost
+* Lovestruck Gargantuar (izombie_valentines_gargantuar_iz): 400 Sun Cost
+
+Luck O’ the Zombie
+
+* St. Paddy’s Zombie (izombie_stpatrick): 25 Sun Cost
+* St. Paddy’s Conehead (izombie_stpatrick_armor1): 50 Sun Cost
+* St. Paddy’s Buckethead (izombie_stpatrick_armor2): 100 Sun Cost
+* St. Paddy’s Flag Zombie (izombie_stpatrick_flag_iz): 225 Sun Cost
+* St. Paddy’s Ra (izombie_stpatrick_ra): 100 Sun Cost
+* Leprechaun Imp (izombie_leprachaun_imp_iz): 25 Sun Cost
+
+The Springening
+
+* Springening Zombie (izombie_spring): 25 Sun Cost
+* Springening Conehead (izombie_spring_armor1): 50 Sun Cost
+* Springening Buckethead (izombie_spring_armor2): 100 Sun Cost
+* Egghead Zombie (izombie_spring_armor4_blue, izombie_spring_armor4_red, or izombie_spring_armor4_green): 200 Sun Cost
+* Springening Flag Zombie (izombie_spring_flag_iz): 225 Sun Cost
+* Springening Camel Zombies (izombie_spring_camel_onehump): 75 Sun Cost
+* Flying Rabbit (izombie_spring_prospector): 75 Sun Cost
+* Chick Imp (izombie_spring_imp_iz): 25 Sun Cost
+* Hippity-Hop Gargantuar (izombie_spring_gargantuar_iz): 400 Sun Cost
+
+Birthdayz
+
+* Birthdayz Zombie (izombie_birthday): 25 Sun Cost
+* Birthdayz Conehead izombie_birthday_armor1): 50 Sun Cost
+* Birthdayz Buckethead izombie_birthday_armor2): 100 Sun Cost
+* Birthdayz Flag Zombie izombie_birthday_flag_iz): 225 Sun Cost
+* Birthdayz Pharaoh izombie_birthday_pharaoh): 125 Sun Cost
+* Present Roller izombie_birthday_barrelroller_iz): 175 Sun Cost
+
+Children’s Day
+
+* Kid Zombie (izombie_children_basic): 25 Sun Cost
+* Kid Conehead Zombie (izombie_children_armor1): 50 Sun Cost
+* Kid Buckethead Zombie (izombie_children_armor2): 100 Sun Cost
+* Legohead Zombie (izombie_children_armor4): 200 Sun Cost
+* Kid Flag Zombie (izombie_children_flag_iz): 225 Sun Cost
+* Imp Child (izombie_children_imp_iz): 25 Sun Cost
+* Teddy Imp (izombie_childrensday_imp): 25 Sun Cost
+
+Summer Nights
+
+* Summer Zombie (izombie_summer_basic): 25 Sun Cost
+* Summer Conehead (izombie_summer_armor1): 50 Sun Cost
+* Summer Buckethead (izombie_summer_armor2): 100 Sun Cost
+* Summer Flag Zombie (izombie_summer_flag_iz): 225 Sun Cost
+* S’more Zombie (izombie_summer_explorer): 175 Sun Cost
+* Hot Dog Imp (izombie_summer_imp_iz): 25 Sun Cost
+* King of the Grill (izombie_summer_gargantuar_iz): 400 Sun Cost
+
+Big Brainz
+
+* Big Head Zombie (izombie_bighead): 25 Sun Cost
+* Big Head Conehead (izombie_bighead_armor1): 50 Sun Cost
+* Big Head Buckethead (izombie_bighead_armor2): 100 Sun Cost
+* Big Head Flag Zombie (izombie_bighead_flag_iz): 225 Sun Cost
+* Big Head All-Star (izombie_bighead_allstar): 225 Sun Cost
+* Big Head Newspaper (izombie_bighead_newspaper): 150 Sun Cost
+* Big Head Balloon (izombie_bighead_balloon): 125 Sun Cost
+* Big Head Imp (izombie_bighead_imp_iz): 25 Sun Cost
+* Big Head Gargantuar (izombie_bighead_gargantuar_iz): 400 Sun Cost
+
+Lawn of Doom
+
+* Spooky Scary Zombie (izombie_halloween): 25 Sun Cost
+* Spooky Scary Conehead (izombie_halloween_armor1): 50 Sun Cost
+* Spooky Scary Buckethead (izombie_halloween_armor2): 100 Sun Cost
+* Spooky Flag Zombie (izombie_halloween_flag_iz): 225 Sun Cost
+* Bride of Frankentuar (izombie_halloween_imp_iz): 25 Sun Cost
+* Frankentuar (izombie_halloween_gargantuar_iz): 400 Sun Cost
+
+Heroes
+
+* Wannabe Zombie (izombie_hero_electricboogaloo): 25 Sun Cost
+* Wannabe Conehead (izombie_hero_armor1): 50 Sun Cost
+* Wannabe Buckethead (izombie_hero_armor2): 100 Sun Cost
+* Wannabe Flag Zombie (izombie_hero_flag_iz): 225 Sun Cost
+* Neptuna Imp (izombie_hero_neptuna_iz): 25 Sun Cost
+* Captain Jones (izombie_hero_captain): 200 Sun Cost
+* Impfinity Clone (izombie_hero_impfinity_iz): 25 Sun Cost
+* The Smash (izombie_hero_smash_iz): 400 Sun Cost
+
+Food Fight
+
+* Food Fight Zombie (izombie_foodfight): 25 Sun Cost
+* Food Fight Conehead (izombie_foodfight_armor1): 50 Sun Cost
+* Food Fight Buckethead (izombie_foodfight_armor2): 100 Sun Cost
+* Food Fight Flag Zombie (izombie_foodfight_flag_iz): 225 Sun Cost
+* Gobbler King Zombie (izombie_foodfight_gobbler_king): 125 Sun Cost
+* Zombie Turkey (izombie_foodfight_turkey): 0 Sun Cost, 7.5s recharge
+* Taco Imp (izombie_foodfight_imp_iz): 25 Sun Cost
+
+Feastivus
+
+* Feastivus Zombie (izombie_feastivus): 25 Sun Cost
+* Feastivus Conehead (izombie_feastivus_armor1): 50 Sun Cost
+* Feastivus Buckethead (izombie_feastivus_armor2): 100 Sun Cost
+* Feastivus Flag Zombie (izombie_feastivus_flag_iz): 225 Sun Cost
+* Reindeer Zombies (izombie_feastivus_camel_onehump): 75 Sun Cost
+* Regifting Zombie (izombie_feastivus_swashbuckler_iz): 25 Sun Cost
+* Feastivus Pianist (izombie_feastivus_piano or izombie_feastivus_piano_nomusic): 175 Sun Cost
+* Ugly Sweater Imp (izombie_feastivus_imp_iz): 25 Sun Cost
+* Elf Imp (izombie_holiday_imp_iz): 25 Sun Cost
+* Ugly Sweater Gargantuar (izombie_feastivus_gargantuar_iz): 400 Sun Cost
+* Reindeer Gargantuar (izombie_holiday_gargantuar_iz): 400 Sun Cost
+
+Lunar Zoo Year
+
+* Lunar Zombie (izombie_lunar): 25 Sun Cost
+* Lunar Conehead (izombie_lunar_armor1): 50 Sun Cost
+* Lunar Buckethead (izombie_lunar_armor2): 100 Sun Cost
+* Lunar Flag Zombie (izombie_lunar_flag_iz): 225 Sun Cost
+* Lunar Camel Zombies (izombie_lunar_camel_onehump): 75 Sun Cost
+* Lunar Newspaper Zombie (izombie_lunar_newspaper): 150 Sun Cost 
+* Wooly Imp (izombie_lunar_imp_iz): 25 Sun Cost
+* Sheepish Gargantuar (izombie_lunar_gargantuar_iz): 400 Sun Cost
+
+Harvest
+
+* Harvest Zombie (izombie_harvest): 25 Sun Cost
+* Harvest Conehead (izombie_harvest_armor1): 50 Sun Cost
+* Harvest Buckethead (izombie_harvest_armor2): 100 Sun Cost
+* Harvest Flag Zombie (izombie_harvest_flag_iz): 225 Sun Cost
+* Outhouse Zombie (izombie_harvest_outhouse): 125 Sun Cost
+* Harvest Imp (izombie_harvest_imp_iz): 25 Sun Cost
+* Harvest Gargantuar (izombie_harvest_gargantuar_iz): 400 Sun Cost
+
+Lawn Bowl
+
+* Lawnbowl Zombie (izombie_sportzball or izombie_sportzball_foam): 25 Sun Cost
+* Lawnbowl Conehead (izombie_sportzball_armor1 or izombie_sportzball_armor1_foam): 50 Sun Cost
+* Lawnbowl Buckethead (izombie_sportzball_armor2 or izombie_sportzball_armor2_foam): 100 Sun Cost
+* Lawnbowl Flag Zombie (izombie_sportzball_flag_iz): 225 Sun Cost
+* Lawnbowl Balloon Zombie (izombie_sportzball_balloon): 125 Sun Cost
+* Lawnbowl Imp (izombie_sportzball_imp_iz): 25 Sun Cost
+* Lawnbowl Gargantuar (izombie_sportzball_gargantuar_iz): 400 Sun Cost
+
+Miscellaneous
+
+* Imp Pear Imp (izombie_imppear_imp_iz): 25 Sun Cost
+* The Great Zucchini Zombie (izombie_greatzucchini_basic): 25 Sun Cost
+* Naked Gargantuar (izombie_greatzucchini_gargantuar_iz): 400 Sun Cost
+
+Plants (Counterparts made for I, Zombie use)
+
+Potato Mine: izpotatomine
+Coconut Cannon: izcoconutcannon
+Cherry Bomb: izcherry_bomb
+Pea-Pod Phase 2: izpeapod_phase2
+Pea-Pod Phase 3: izpeapod_phase3
+Pea-Pod Phase 4: izpeapod_phase4
+Pea-Pod Phase 5: izpeapod_phase5
+Blover: izblover
+Magnifying Grass: izmagnifyinggrass
+Puff Shroom: izpuffshroom
+Banana Launcher: izbanana
+Primal Potato Mine: izprimalpotatomine
+Strawburst (Small): izstrawburst_small
+Strawburst (Medium): izstrawburst_medium
+Strawburst (Large): izstrawburst_large
+Boom Balloon Flower: izboomflower
+Missile Toe: izmissiletoe
