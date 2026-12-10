@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'BEACH1.RTON'
+      - 'scripts/decode_rton.py'
       - '.github/workflows/decode-beach1.yml'
 permissions:
   contents: write
@@ -12,24 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with:
-          repository: therealmharc/PVZ2
-          ref: '5f0e1ba9c38c7b670b3ee002e4980a79923c2342'
-          path: .decoder
-          persist-credentials: false
-      - name: Fetch missing RTON JavaScript dependencies
-        run: |
-          python .decoder/scripts/fetch_rton_js.py
-          test -s .decoder/scripts/rton_js/RTON2JSON.js
-          test -s .decoder/scripts/rton_js/JSON2RTON.js
       - name: Decode and validate
-        run: |
-          set -euo pipefail
-          mkdir -p decoded
-          node .decoder/scripts/rton_js_convert.js decode BEACH1.RTON > decoded/BEACH1.json.tmp
-          python -c 'import json; from pathlib import Path; p=Path("decoded/BEACH1.json.tmp"); d=json.loads(p.read_text()); assert isinstance(d,dict) and isinstance(d.get("objects"),list) and any(o.get("objclass")=="LevelDefinition" for o in d["objects"]); Path("decoded/BEACH1.json").write_text(json.dumps(d,indent=2,ensure_ascii=False,allow_nan=False)+"\n"); print("Decoded objects:",len(d["objects"]))'
-          rm decoded/BEACH1.json.tmp
+        run: python3 scripts/decode_rton.py BEACH1.RTON decoded/BEACH1.json
       - uses: actions/upload-artifact@v4
         with:
           name: BEACH1-json
