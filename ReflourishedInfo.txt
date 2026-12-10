@@ -1,0 +1,407 @@
+**Lunar Rainbow Market Modules**
+- ``MarketNight@LevelModules``: Lawn animated effects 
+- ``MaidRandomizerModule@LevelModules``: Randomize maid basic and special
+- ``MarketRandomizerModule@LevelModules``: Same as above but maid basic and flag can swap with Plantagenet basic and flag
+- ``MarketRandomizerNoPlantagenetBasicModule@LevelModules``: Maid Randomizer but flag can swap to Plantagenet Flag
+- ``MarketEndlessRandomizerModule``: Same as Market one but normal flag can swap with rally and adept flag
+- Level Modules code
+```
+        {
+            "aliases": [
+                "CapitalistMinus25Module"
+            ],
+            "objclass": "CapitalistModuleProperties",
+            "objdata": {
+                "PlantTypes": ["sunflower", "twinsunflower", "sunshroom", "primalsunflower", "moonflower"],
+                "NewCosts": [50, 125, 25, 100, 75],
+                "HasMultiplier": false,
+                "HasAdditive": true,
+                "OriginalMultiplier": 1,
+                "OriginalAdditive": -25
+            }
+        },```
+- Wave Event code:
+```
+        {
+            "aliases": [
+                "Kappa1"
+            ],
+            "objclass": "CapitalistWaveActionProperties",
+            "objdata": {
+                "PlantTypes": [
+                    "sunflower",
+                    "sunshroom",
+                    "twinsunflower",
+                    "primalsunflower",
+                    "goldbloom",
+                    "shinevine",
+                    "sunbean",
+                    "moonflower"
+                ],
+                "NewCosts": [
+                    25,
+                    0,
+                    100,
+                    75,
+                    0,
+                    50,
+                    0,
+                    50
+                ],
+                "SetNewMultiplier": false,
+                "SetNewAdditive": false,
+                "NewMultiplier": 1,
+                "NewAdditive": 0
+            }
+        },```
+These are Capitalist Module used in ||Lunar Rainbow Market Endless||: 
+```CapitalistMinus25Module@LevelModules
+CapitalistMinus50Module@LevelModules
+CapitalistPlus25Module@LevelModules
+CapitalistPlus50Module@LevelModules```
+and you can also use `beach_fisherman_land` in actual levels now instead of having him as a cys display
+`CYSCloud@LevelModules` if u want cys filled with clouds but not the full lawn like with invader module
+```
+{
+            "aliases": [
+                "Chesirex7y4"
+            ],
+            "objclass": "SpawnChesireWaveActionProps",
+            "objdata": {
+                "Row": 4,
+                "Col": 7
+            }
+        },```
+Cheshire spawn action
+- ``FairyTaleNight@LevelModules``: animated effect for Night Fairytale Forest lawn
+- ``FairytaleFlagRandomizer@LevelModules``: should be obvious
+- ``FairyTaleLevelGenFlagRandomizer@LevelModules``: randomizer for basic, flag, imp suit and big bad wolf
+```
+cranblaster
+znakelily
+
+roman_spear
+zoybeanpod_armor3
+zoybeanpod_imp
+zoybeanpod_newspaper
+
+zomboidspawner_(basic/armor1/armor2/imp/newspaper)
+
+FrontLawnRomanStage```
+```{
+  "aliases": [
+    "EvilSunDrop"
+  ],
+  "objclass": "SunDropperReplaceWaveActionProps",
+  "objdata": {
+    "CollectableToDrop": "sun_evil_gigantic"
+  }
+},```
+For no sun to drop, leave `"CollectableToDrop"`empty
+For level module version, take sun dropper level module code, replace obj class with `CustomSunDropperModuleProps`, add `"CollectableToSpawn": "sun_evil_gigantic"`
+For changeable Condition Objective text, replace objclass with `RFLApplyZombieConditionsChallengeProps`, then you can add `"Description"` and `"DescriptiveName"`
+War March Setup:
+```{
+            "aliases": [
+                "MarchOn"
+            ],
+            "objclass": "CloudyDayWaveActionProps",
+            "objdata": {
+                "SpecialTypes": [
+                    
+                ],
+                "SpecialCooldownModifier": 0.4,
+                "PodCooldownModifier": 0.4,
+                "Disable": false,
+                "RealSpecialCooldownModifier": 0.4
+            }
+        },```
+        `"SpecialCooldownModifier"` affect zomboidspawner_
+        `"PodCooldownModifier"` affect Pod Growth Speed
+        `"RealSpecialCooldownModifier"` affect plants in `"SpecialTypes"`
+        `"Disable"` : true turns off War March
+Bungee Spawns for specific tiles, when spawning Bungee normally he target random plant:
+```{
+            "aliases": [
+                "BungeeDrop"
+            ],
+            "objclass": "SpawnBungeeWaveActionProps",
+            "objdata": {
+                "SpawnLocations": [
+                    {
+                        "mX": 3,
+                        "mY": 0
+                    }
+                ],
+                "SpawnAmount": 5,
+                "RandomizedSpawns": true
+            }
+        },```
+Bungee Ambush Code:
+```{
+            "aliases": [
+                "BungeeAmbush"
+            ],
+            "objclass": "BungeeAmbushWaveActionProps",
+            "objdata": {
+                "Zombies": [
+                    [
+                        "RTID(dark_flag@ZombieTypes)"
+                    ]
+                ],
+                "GridPositions": [
+                    {
+                        "mX": 4,
+                        "mY": 2
+                    }
+                ],
+                "Randomize": true,
+                "InitialDelay": 0.7,
+                "TimeBetweenGroups": 4
+            }
+        },```
+```{
+            "objclass": "LevelFlagCounterOverrideModuleProps",
+            "aliases": [
+                "UIFlagCounterOverride"
+            ],
+            "objdata": {
+                "FlagCount": 1
+            }
+        },```
+Code to manually alter CYS Flag count
+Weapon Stand Refill:
+```{
+            "aliases": [
+                "Refill1"
+            ],
+            "objclass": "RomanStandRefillWaveActionProperties",
+            "objdata": {
+                "GridPositions": [
+                    {
+                        "mX": 4,
+                        "mY": 0
+                    }
+                ],
+                "NewTransforms": [
+                    {
+                        "NewZombieTransform": "RTID(ZombieConeTransform@PropertySheets)",
+                        "NewZoybieTransform": "RTID(ZoybieCarrotTransform@PropertySheets)",
+                        "OverrideExisting": true
+                    }
+                ],
+                "Randomize": true
+            }
+        },```
+Available Zombie Transforms: `Zombie(Cone/Bucket/Centurion/Busthead/Spear/Healer/HealerVeteran)Transform`
+Available Zoybie Transforms: `Zoybie(Carrot/Melon/Pistachio/Pumpkin/Turkey/Hunter/Newspaper)Transform`
+Zoybie(Carrot/Melon/Pistachio/Pumpkin/Turkey/Hunter/Newspaper)Transform
+Zomboid Requirement Code:
+```{
+            "aliases": [
+                "ChooserRequirementModule"
+            ],
+            "objclass": "ChooserRequirementModuleProperties",
+            "objdata": {
+                "Req": 3,
+                "UsePrefix": true,
+                "PrefixCheck": "zomboidspawner_",
+                "Types": {
+                    "ListType": "includelist",
+                    "List": [
+                       "zomboidspawner_basic",
+                       "zomboidspawner_imp",
+                       "zomboidspawner_armor1",
+                       "zomboidspawner_armor2",
+                       "zomboidspawner_armor3",
+                       "zomboidspawner_armor4",
+                       "zomboidspawner_newspaper",
+                       "zomboidspawner_hunter",
+                       "zomboidspawner_gobblerking",
+                       "zomboidspawner_gargantuar"
+                    ]
+                }
+            }
+        },```
+Very crucial thing for Rome levels btw.
+`"OverrideSeedSlotsCount": 10,`
+Put this ⬆️ under the objdata of SeedBankProperties
+
+(This was a thing that existed before but now the seed slots properly adapt themselves to display properly.)
+
+Values above 10 are buggy so keep it to 10 and below. Can be used outside Rome of course.
+Module for War March Visuals outside of Rome(only the banners, not the torches):
+```{
+      "aliases": [
+        "RomanOverlay"
+      ],
+      "objclass": "RomanOverlayModuleProperties",
+      "objdata": {}
+    },```
+List of I, Zombie codenames (for use in I, Zombie only)
+
+**Some zombies that are not on this list may still be used, but please use them at your own risk as they may function differently than they will in future updates when they are fully finalized**
+
+The following zombies are also fully usable:
+* Feastivus Pole-Vaulting Zombie (izombie_feastivus_polevaulter): 125 Sun Cost
+* Feastivus Zomboni (izombie_feastivus_zomboni): 325 Sun Cost
+
+Correction:
+Explorer should be `izombie_explorer`
+Torchlight should be `izombie_explorer_veteran`
+Pharaoh should be `izombie_pharaoh`
+Swashbuckler should be `izombie_swashbuckler_iz`
+I, Zombie Setup:
+```{
+  "aliases": [
+    "IZombieSetup"
+  ],
+  "objclass": "ZombieMinigameModuleProperties",
+  "objdata": {
+    "ZombieTypeNames": [
+      "tutorial"
+  ],
+  "PlantingLimit": 5,
+  "Plants": [
+    {
+      "TypeName": "cabbagepult",
+      "Col": 0,
+      "Row": 0
+    }
+  ]
+}},```
+`"ZombieTypeNames"` is for loading Resource Groups, rest is self-explanatory
+Necessary Modules:
+- `IZombieIntro@LevelModules`
+- `IZombieArcade@LevelModules`
+- `IZombieCostModule@LevelModules`
+- `IZombieSetup@CurrentLevel`
+Also make sure to disable the shovel and plant food, set cooldown for packets to 0 and disable loot for all zombies you plan on using, also remove both the win conditions for plants and zombies
+Cream of the Crop(RG Brain Buster) Guide:
+- Spawn Module:
+```{"aliases":["RomanMinigameModule"],
+"objclass": "RomanMinigameModuleProps",
+"objdata": {
+    "BossTypeName": "zoybeanpod_miniboss",
+    "BossColumn": 1,
+    "BossRow": 2
+}},```
+- Currently Available Moves(put these into SeedBank like LnL, set costs via Sunconomy Crash Module):
+```Cream of the Crop Walk Action - zoybeanpod_miniboss_walk
+Cream of the Crop Heal Action - zoybeanpod_miniboss_heal
+Cream of the Crop Melee Action - zoybeanpod_miniboss_attack_melee
+Cream of the Crop Ranged Action - zoybeanpod_miniboss_attack_ranged
+Cream of the Crop Weak Summon Action - zoybeanpod_miniboss_summon_phalanx
+Cream of the Crop Strong Summon Action - zoybeanpod_miniboss_summon_wedge```
+- For War March, add all his moves into `"SpecialTypes"` list
+- For custom Cream of the Crop(must be spawned as template), his summons are changeable in his Properties Code, plus his projectile and other values for his moves are changeable as well
+IZombie Endless tutorial, these numbers do not reflect whats in the official endless level
+```
+{
+  "aliases": [
+    "IZombieEndlessSetup"
+  ],
+  "objclass": "ZombieMinigameEndlessProperties",
+  "objdata": {
+  "StartSunProducersCount": 10,
+  "EndSunProducersCount": 4,
+  "SunProducersDecrementPerWaveInterval": -1,
+  "SunProducersDecrementIntervalSize": 3,  // every 3 waves there's 1 less sun producer
+  "StartWavePoints": 100,
+  "EndWavePoints": 300,
+  "WavePointIncPerWaveInterval": 20,
+  "WavePointIncIntervalSize": 1,
+  "MinColumn": 4, // planting limit column
+  "MaxColumn": 5,
+  "ColumnIncrementPerWaveInterval": 1,
+  "ColumnIncrementIntervalSize": 10,
+  "DesignerLevelOfset": 0, // debug value to start at a later wave instantly
+  "WaveCosts": [
+    {
+    "TypeName": "wintermelon",
+    "Cost": 10
+    },
+    {
+    "TypeName": "peeshooter",
+    "Cost": 1
+    }
+  ],
+  "Availabilities": [
+    {
+      "TypeName": "peeshooter",
+      "BeginWave": 1,
+      "EndWave": -1 // -1 means plant will always be available after BeginWave
+    },
+    {
+      "TypeName": "wintermelon",
+      "BeginWave": 10,
+      "EndWave": -1
+    }
+  ]
+  }
+},
+```
+
+Each level the game has a certain amount of wave points it can spend configured by StartWavePoints and EndWavePoints, each plant cost "Cost" in WaveCosts
+```
+{
+            "aliases": [
+                "CapitalistTestModule"
+            ],
+            "objclass": "CapitalistModuleProperties",
+            "objdata": {
+                "CostsMap": {
+                    "peeshooter": 420,
+                    "sunwowzer": 450,
+                    "wallnut": 11111
+                }
+                "HasMultiplier": false,
+                "HasAdditive": false,
+                "OriginalMultiplier": 1,
+                "OriginalAdditive": 1
+            }
+        }
+```
+
+alternate and cleaner way to setup capitalist costs in this update
+`ForceSeedChooserZomboids@LevelModules:`unlocks first 3 basic zomboids + any the player has unlocked
+`ForceSeedChooserAllZomboids@LevelModules:` unlocks all zomboids
+Survival:
+```
+{
+    "aliases": ["Survival"],
+    "objclass": "SurvivalModuleProperties",
+    "objdata": {
+        "Designers": [
+            "RTID(ModernDangerRoomWaveGenerator@CurrentLevel)",
+            "RTID(PortalDesigner@CurrentLevel)"
+        ],
+        "AutoPFMin": 0,
+        "AutoPFMax": 1,
+        "AutoFlagCount": 2,
+        "AutoFlagInterval": 7,
+        "StartingPointIncrementPerLevel": 10,
+        "DesignerLevelOffset": 0,
+        "LevelCount": 10000,
+        "LevelName": "Survival: Endless"
+    }
+},
+```
+
+`AutoPFMin` and `AutoPFMax` is for PFs per flag I believe
+`AutoFlagCount` and `AFlagInterval` is for each survival level, 2 flags, 7 waves per flag
+`StartingPointIncrementPerLevel` is the bonus wave points to add at the start of the next level on top of the ending wave points of the previous level
+`DesignerLevelOffset` is a debug value to start the game instantly at a later level
+`LevelCount` is number of levels before you can win
+`LevelName` is the prefix that'll be appended with ` - Flag X`
+`Designers` is danger room designers for events that it uses to create a survival level. Some designers do not work correctly eg ones to design grid items prior to level start. The ones that could function primarily involve wave designers
+something neat for yall, this one should be obvious
+```{"aliases": ["StandardIntro"],
+"objclass": "CustomizableIntroModuleProps",
+"objdata": {
+    "ReadyMessageOverride": "READY",
+    "SetMessageOverride": "SET",
+    "PlantMessageOverride": "oh hey look this is different",
+    "TimeBetweenText": 0.5,
+    "TimeToAddAfterPlant": 0.32
+}},```
