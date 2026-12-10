@@ -72,10 +72,42 @@ class Reader:
         if self.take(4)!=b'DONE' or self.pos!=len(self.data): raise ValueError('Invalid ending')
         return out
 
-if __name__=='__main__':
-    src,dst=map(Path,sys.argv[1:3])
-    obj=Reader(src.read_bytes()).read()
-    assert any(o.get('objclass')=='LevelDefinition' for o in obj['objects'])
-    dst.parent.mkdir(parents=True,exist_ok=True)
-    dst.write_text(json.dumps(obj,indent=2,ensure_ascii=False,allow_nan=False)+'\n',encoding='utf-8')
-    print(f'Decoded {len(obj["objects"])} objects to {dst}')
+def convert(src, dst):
+    obj = Reader(src.read_bytes()).read()
+    payload = json.dumps(obj, indent=2, ensure_ascii=False, allow_nan=False) + '\n'
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dst.with_suffix(dst.suffix + '.tmp')
+    tmp.write_text(payload, encoding='utf-8')
+    tmp.replace(dst)
+    return len(obj.get('objects', [])) if isinstance(obj.get('objects'), list) else None
+
+def bulk(root, out):
+    import subprocess, traceback
+    files = subprocess.check_output(['git', '-C', str(root), 'ls-files', '-z']).decode('utf-8').split('\0')
+    files = sorted(Path(x) for x in files if x and Path(x).suffix.lower() == '.rton')
+    results = []
+    for rel in files:
+        src = root / rel
+        dst = out / rel.with_suffix('.json')
+        try:
+            count = convert(src, dst)
+            results.append({'input': rel.as_posix(), 'output': dst.relative_to(root).as_posix(), 'status': 'success', 'objects': count})
+            print(f'OK {rel} -> {dst} ({count if count is not None else "non-level document"})', flush=True)
+        except Exception as exc:
+            results.append({'input': rel.as_posix(), 'status': 'failed', 'error': str(exc), 'previous_output_exists': dst.exists()})
+            print(f'FAIL {rel}: {exc}', flush=True)
+            traceback.print_exc()
+    out.mkdir(parents=True, exist_ok=True)
+    report = {'total': len(results), 'succeeded': sum(r['status']=='success' for r in results), 'failed': sum(r['status']=='failed' for r in results), 'files': results}
+    (out / 'conversion-report.json').write_text(json.dumps(report, indent=2)+'\n', encoding='utf-8')
+    print(json.dumps(report, indent=2))
+    return 1 if not files or report['failed'] else 0
+
+if __name__ == '__main__':
+    if len(sys.argv) == 2 and sys.argv[1] == '--bulk':
+        sys.exit(bulk(Path.cwd(), Path.cwd() / 'decoded'))
+    if len(sys.argv) != 3:
+        sys.exit('Usage: decode_rton.py INPUT OUTPUT | --bulk')
+    src, dst = map(Path, sys.argv[1:])
+    count = convert(src, dst)
+    print(f'Decoded {src} to {dst}; objects: {count}')
