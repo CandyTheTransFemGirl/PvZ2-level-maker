@@ -1,0 +1,55 @@
+{
+  "total": 8,
+  "succeeded": 7,
+  "failed": 1,
+  "files": [
+    {
+      "input": "BEACH1.RTON",
+      "output": "decoded/BEACH1.json",
+      "status": "success",
+      "objects": 18
+    },
+    {
+      "input": "BEACH_DANGERROOM.RTON",
+      "status": "failed",
+      "error": "Invalid or duplicate key '//'",
+      "previous_output_exists": false
+    },
+    {
+      "input": "LAWNSTRINGS-EN-US.RTON",
+      "output": "decoded/LAWNSTRINGS-EN-US.json",
+      "status": "success",
+      "objects": 1
+    },
+    {
+      "input": "LEVELGEN.RTON",
+      "output": "decoded/LEVELGEN.json",
+      "status": "success",
+      "objects": 1
+    },
+    {
+      "input": "LEVELMODULES.RTON",
+      "output": "decoded/LEVELMODULES.json",
+      "status": "success",
+      "objects": 192
+    },
+    {
+      "input": "PLANTTYPES.RTON",
+      "output": "decoded/PLANTTYPES.json",
+      "status": "success",
+      "objects": 229
+    },
+    {
+      "input": "RESOURCES.RTON",
+      "output": "decoded/RESOURCES.json",
+      "status": "success",
+      "objects": null
+    },
+    {
+      "input": "ZOMBIETYPES.RTON",
+      "output": "decoded/ZOMBIETYPES.json",
+      "status": "success",
+      "objects": 459
+    }
+  ]
+}
