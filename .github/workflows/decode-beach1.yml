@@ -1,31 +1,44 @@
-name: Decode BEACH1 RTON
+name: Bulk decode RTON
 on:
   workflow_dispatch:
   push:
     paths:
-      - 'BEACH1.RTON'
+      - '**.[rR][tT][oO][nN]'
       - 'scripts/decode_rton.py'
       - '.github/workflows/decode-beach1.yml'
 permissions:
   contents: write
+concurrency:
+  group: bulk-rton-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   decode:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Decode and validate
-        run: python3 scripts/decode_rton.py BEACH1.RTON decoded/BEACH1.json
-      - uses: actions/upload-artifact@v4
         with:
-          name: BEACH1-json
-          path: decoded/BEACH1.json
-      - name: Save decoded level
-        if: github.ref == 'refs/heads/main'
+          fetch-depth: 0
+      - name: Decode all tracked RTON files
+        id: decode
+        continue-on-error: true
+        run: python3 scripts/decode_rton.py --bulk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: decoded-rton-json
+          path: decoded/
+      - name: Save decoded files and report
+        if: always() && github.ref == 'refs/heads/main'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add decoded/BEACH1.json
+          git add decoded/
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m 'Decode BEACH1.RTON to JSON'
+          git commit -m 'Bulk decode RTON assets to JSON'
           git pull --rebase origin main
           git push origin HEAD:main
+      - name: Report partial conversion failures
+        if: always() && steps.decode.outcome != 'success'
+        run: |
+          echo 'Some files failed to decode. See decoded/conversion-report.json.'
+          exit 1
