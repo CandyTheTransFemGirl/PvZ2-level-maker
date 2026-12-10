@@ -28,8 +28,18 @@ class Reader:
         out={}
         while self.data[self.pos]!=255:
             k=self.value()
-            if not isinstance(k,str) or k in out: raise ValueError(f'Invalid or duplicate key {k!r}')
-            out[k]=self.value()
+            if not isinstance(k,str): raise ValueError(f'Invalid key {k!r}')
+            v=self.value()
+            if k in out:
+                if k == '//' or k.startswith('#comment'):
+                    # RTON allows repeated comment keys. Preserve their values
+                    # under distinct comment names in editable JSON.
+                    i=2
+                    while f'{k}#{i}' in out: i+=1
+                    k=f'{k}#{i}'
+                else:
+                    raise ValueError(f'Duplicate non-comment key {k!r} at {self.pos}')
+            out[k]=v
         self.expect(255)
         return out
     def value(self):
