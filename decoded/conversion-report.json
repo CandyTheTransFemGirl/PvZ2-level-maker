@@ -1,7 +1,7 @@
 {
   "total": 8,
-  "succeeded": 7,
-  "failed": 1,
+  "succeeded": 8,
+  "failed": 0,
   "files": [
     {
       "input": "BEACH1.RTON",
@@ -11,9 +11,9 @@
     },
     {
       "input": "BEACH_DANGERROOM.RTON",
-      "status": "failed",
-      "error": "Invalid or duplicate key '//'",
-      "previous_output_exists": false
+      "output": "decoded/BEACH_DANGERROOM.json",
+      "status": "success",
+      "objects": 9
     },
     {
       "input": "LAWNSTRINGS-EN-US.RTON",
