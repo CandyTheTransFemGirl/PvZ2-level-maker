@@ -83,27 +83,915 @@ const priorIssues=issues;issues=function(){let result=priorIssues();if(target===
 
 
 const randomWorlds=[
-["EgyptStage","Ancient Egypt","mummy","EgyptMowers","egypt","explorer,ra,tomb_raiser,pharaoh,camel_onehump"],
-["PirateStage","Pirate Seas","pirate","PirateMowers","pirate","barrelroller,seagull,swashbuckler,pirate_captain,cannon"],
-["WestStage","Wild West","cowboy","WestMowers","west","prospector,poncho,chicken_farmer,piano,west_bull"],
-["FutureStage","Far Future","future","FutureMowers","future","future_jetpack,future_protector,mech_cone,football_mech,disco_mech"],
-["DarkStage","Dark Ages","dark","DarkMowers","dark","dark_juggler,dark_wizard,dark_king"],
-["BeachStage","Big Wave Beach","beach","BeachMowers","beach","beach_snorkel,beach_surfer,beach_octopus,beach_fisherman"],
-["IceageStage","Frostbite Caves","iceage","IceageMowers","iceage","iceage_hunter,iceage_dodo,iceage_weaselhoarder,iceage_troglobite"],
-["LostCityStage","Lost City","lostcity","LostCityMowers","lostcity","lostcity_excavator,lostcity_jane,lostcity_impporter,lostcity_bug,lostcity_crystalskull"],
-["EightiesStage","Neon Mixtape Tour","eighties","EightiesMowers","eighties","eighties_punk,eighties_glitter,eighties_mc,eighties_breakdancer,eighties_boombox"],
-["DinoStage","Jurassic Marsh","dino","DinoMowers","dino","dino_bully,dino_eggshell"],
-["ModernStage","Modern Day","tutorial","ModernMowers","modern","modern_newspaper,modern_balloon,modern_allstar"],
-["FrontLawnStage","Front Lawn","tutorial","FrontLawnMowers","modern","modern_newspaper,modern_balloon,modern_allstar"],
-["SummerStage","Summer Nights","summer_basic",null,"summer","summer_explorer,summer_bug,summer_ra",true],
-["SteamStage","Steam Ages","steam","SteamMowers","steam","steam_gentleman,steam_miner,steam_furnace,steam_inventor",true],
-["CarnivalStage","Caliginous Carnival","carnie","CarnivalMowers","carnie","carnie_stiltwalker,carnie_firebreather,carnie_magician,carnie_cannon",true],
-["RomanStage","Roman Gardens","roman","RomanMowers","roman","roman_healer,roman_spear,roman_trojan",true],
-["RiftStage","Rift Road","rift","RiftMowers","rift","rift_excavator,rift_jane,rift_barrelroller,rift_sniffer",true],
-["MarketNightsStage","Lunar Rainbow Market","servant","RainbowMarketMowers","market","servant_tea,servant_bell,servant_besom,plantagenet_wine",true]
+ [
+  "EgyptStage",
+  "Ancient Egypt",
+  "mummy",
+  "EgyptMowers",
+  "egypt",
+  "explorer,ra,tomb_raiser,pharaoh,camel_onehump"
+ ],
+ [
+  "PirateStage",
+  "Pirate Seas",
+  "pirate",
+  "PirateMowers",
+  "pirate",
+  "barrelroller,seagull,swashbuckler,pirate_captain,cannon"
+ ],
+ [
+  "WestStage",
+  "Wild West",
+  "cowboy",
+  "WestMowers",
+  "west",
+  "prospector,poncho,chicken_farmer,piano,west_bull"
+ ],
+ [
+  "FutureStage",
+  "Far Future",
+  "future",
+  "FutureMowers",
+  "future",
+  "future_jetpack,future_protector,mech_cone,football_mech,disco_mech"
+ ],
+ [
+  "DarkStage",
+  "Dark Ages",
+  "dark",
+  "DarkMowers",
+  "dark",
+  "dark_juggler,dark_wizard,dark_king"
+ ],
+ [
+  "BeachStage",
+  "Big Wave Beach",
+  "beach",
+  "BeachMowers",
+  "beach",
+  "beach_snorkel,beach_surfer,beach_octopus,beach_fisherman"
+ ],
+ [
+  "IceageStage",
+  "Frostbite Caves",
+  "iceage",
+  "IceageMowers",
+  "iceage",
+  "iceage_hunter,iceage_dodo,iceage_weaselhoarder,iceage_troglobite"
+ ],
+ [
+  "LostCityStage",
+  "Lost City",
+  "lostcity",
+  "LostCityMowers",
+  "lostcity",
+  "lostcity_excavator,lostcity_jane,lostcity_impporter,lostcity_bug,lostcity_crystalskull"
+ ],
+ [
+  "EightiesStage",
+  "Neon Mixtape Tour",
+  "eighties",
+  "EightiesMowers",
+  "eighties",
+  "eighties_punk,eighties_glitter,eighties_mc,eighties_breakdancer,eighties_boombox"
+ ],
+ [
+  "DinoStage",
+  "Jurassic Marsh",
+  "dino",
+  "DinoMowers",
+  "dino",
+  "dino_bully,dino_eggshell"
+ ],
+ [
+  "ModernStage",
+  "Modern Day",
+  "tutorial",
+  "ModernMowers",
+  "modern",
+  "modern_newspaper,modern_balloon,modern_allstar"
+ ],
+ [
+  "FrontLawnStage",
+  "Front Lawn",
+  "tutorial",
+  "FrontLawnMowers",
+  "modern",
+  "modern_newspaper,modern_balloon,modern_allstar"
+ ],
+ [
+  "SummerStage",
+  "Summer Nights",
+  "summer_basic",
+  "HolidayMowers",
+  "summer",
+  "summer_explorer,summer_bug,summer_ra",
+  true
+ ],
+ [
+  "SteamStage",
+  "Steam Ages",
+  "steam",
+  "SteamMowers",
+  "steam",
+  "steam_gentleman,steam_miner,steam_furnace,steam_inventor",
+  true
+ ],
+ [
+  "CarnivalStage",
+  "Caliginous Carnival",
+  "carnie",
+  "CarnivalMowers",
+  "carnie",
+  "carnie_stiltwalker,carnie_firebreather,carnie_magician,carnie_cannon",
+  true
+ ],
+ [
+  "RomanStage",
+  "Roman Gardens",
+  "roman",
+  "RomanMowers",
+  "roman",
+  "roman_healer,roman_spear,roman_trojan",
+  true
+ ],
+ [
+  "RiftStage",
+  "Rift Road",
+  "rift",
+  "RiftMowers",
+  "rift",
+  "rift_excavator,rift_jane,rift_barrelroller,rift_sniffer",
+  true
+ ],
+ [
+  "MarketNightsStage",
+  "Lunar Rainbow Market",
+  "servant",
+  "RainbowMarketMowers",
+  "market",
+  "servant_tea,servant_bell,servant_besom,plantagenet_wine",
+  true
+ ],
+ [
+  "TutorialStage",
+  "Tutorial",
+  "tutorial",
+  "TutorialMowers",
+  "modern",
+  "modern_newspaper,modern_balloon,modern_allstar",
+  true
+ ],
+ [
+  "EgyptStageNoPowerUps",
+  "Ancient Egypt (No Powerups)",
+  "mummy",
+  "EgyptMowers",
+  "egypt",
+  "explorer,ra,tomb_raiser,pharaoh,camel_onehump",
+  true
+ ],
+ [
+  "PirateAltverzStage",
+  "Pirate Seas (use AltverZ alternate wave)",
+  "pirate",
+  "PirateMowers",
+  "pirate",
+  "barrelroller,seagull,swashbuckler,pirate_captain,cannon",
+  true
+ ],
+ [
+  "DarkAltverzStage",
+  "Dark Ages (use AltverZ alternate wave)",
+  "dark",
+  "DarkMowers",
+  "dark",
+  "dark_juggler,dark_wizard,dark_king",
+  true
+ ],
+ [
+  "BeachStageNoPowerUps",
+  "Big Wave Beach (No Powerups)",
+  "beach",
+  "BeachMowers",
+  "beach",
+  "beach_snorkel,beach_surfer,beach_octopus,beach_fisherman",
+  true
+ ],
+ [
+  "BeachAltverzStage",
+  "Big Wave Beach (use AltverZ alternate wave)",
+  "beach",
+  "BeachMowers",
+  "beach",
+  "beach_snorkel,beach_surfer,beach_octopus,beach_fisherman",
+  true
+ ],
+ [
+  "IceageStageNoPowerUps",
+  "Frostbite Caves (No Powerups)",
+  "iceage",
+  "IceageMowers",
+  "iceage",
+  "iceage_hunter,iceage_dodo,iceage_weaselhoarder,iceage_troglobite",
+  true
+ ],
+ [
+  "IceageAltverzStage",
+  "Frostbite Caves (use AltverZ alternate wave)",
+  "iceage",
+  "IceageMowers",
+  "iceage",
+  "iceage_hunter,iceage_dodo,iceage_weaselhoarder,iceage_troglobite",
+  true
+ ],
+ [
+  "IceageVeteranStage",
+  "Hypothermic Hollows",
+  "iceage",
+  "IceageMowers",
+  "iceage",
+  "iceage_hunter,iceage_dodo,iceage_weaselhoarder,iceage_troglobite",
+  true
+ ],
+ [
+  "LostCityVeteranStage",
+  "Lost City (Jams)",
+  "lostcity",
+  "LostCityMowers",
+  "lostcity",
+  "lostcity_excavator,lostcity_jane,lostcity_impporter,lostcity_bug,lostcity_crystalskull",
+  true
+ ],
+ [
+  "LostCityStageNoPowerUps",
+  "Lost City (No Powerups)",
+  "lostcity",
+  "LostCityMowers",
+  "lostcity",
+  "lostcity_excavator,lostcity_jane,lostcity_impporter,lostcity_bug,lostcity_crystalskull",
+  true
+ ],
+ [
+  "LostCityNightsStage",
+  "Lost City Night",
+  "lostcity",
+  "LostCityMowers",
+  "lostcity",
+  "lostcity_excavator,lostcity_jane,lostcity_impporter,lostcity_bug,lostcity_crystalskull",
+  true
+ ],
+ [
+  "LostCityNightsVeteranStage",
+  "Lost City Night (Jams)",
+  "lostcity",
+  "LostCityMowers",
+  "lostcity",
+  "lostcity_excavator,lostcity_jane,lostcity_impporter,lostcity_bug,lostcity_crystalskull",
+  true
+ ],
+ [
+  "EightiesAltverzStage",
+  "Neon Mixtape Tour (use AltverZ Cashewpea)",
+  "eighties",
+  "EightiesMowers",
+  "eighties",
+  "eighties_punk,eighties_glitter,eighties_mc,eighties_breakdancer,eighties_boombox",
+  true
+ ],
+ [
+  "ModernStageNoPowerUps",
+  "Modern Day (No Powerups)",
+  "tutorial",
+  "ModernMowers",
+  "modern",
+  "modern_newspaper,modern_balloon,modern_allstar",
+  true
+ ],
+ [
+  "Modern17Stage",
+  "Modern Day (Day 17)",
+  "tutorial",
+  "ModernMowers",
+  "modern",
+  "modern_newspaper,modern_balloon,modern_allstar",
+  true
+ ],
+ [
+  "ModernAllJamsStage",
+  "Modern Day (All Jams)",
+  "tutorial",
+  "ModernMowers",
+  "modern",
+  "modern_newspaper,modern_balloon,modern_allstar",
+  true
+ ],
+ [
+  "ModernNightStage",
+  "Modern Night",
+  "tutorial",
+  "ModernMowers",
+  "modern",
+  "modern_newspaper,modern_balloon,modern_allstar",
+  true
+ ],
+ [
+  "ModernNightAllJamsStage",
+  "Modern Night (All Jams)",
+  "tutorial",
+  "ModernMowers",
+  "modern",
+  "modern_newspaper,modern_balloon,modern_allstar",
+  true
+ ],
+ [
+  "ModernPoolStage",
+  "Modern Pool",
+  "tutorial",
+  "PoolMowers",
+  "pool",
+  "modern_newspaper,modern_balloon,modern_allstar",
+  true
+ ],
+ [
+  "ValentineStage",
+  "Valenbrainz",
+  "valentines",
+  "HolidayMowers",
+  "holiday",
+  "valentines_imp,valentines_gargantuar,valentines_superfanimp,valentines_jane,valentines_balloon,summer_boombox,valentines_boombox,summer_boombox_ballad,valentines_boombox_ballad",
+  true
+ ],
+ [
+  "PaddysStage",
+  "St. Patricks",
+  "stpatrick",
+  "HolidayMowers",
+  "holiday",
+  "leprachaun_imp,stpatrick_imp,stpatrick_gargantuar,stpatrick_gargantuar_metal,stpatrick_ra,leprachaun_dodo,stpatrick_dodo,stpatrick_glitter,stpatrick_glitter_pop,stpatrick_punk,stpatrick_punk_punk",
+  true
+ ],
+ [
+  "SpringStage",
+  "Springening",
+  "spring",
+  "HolidayMowers",
+  "holiday",
+  "spring_imp,spring_imp_af,spring_camel_onehump,spring_camel_twohump,spring_camel_manyhump,spring_poncho,spring_poncho_plate,spring_poncho_no_plate,spring_wizard,spring_prospector,easter_troglobite,spring_troglobite",
+  true
+ ],
+ [
+  "BirthdayStage",
+  "Birthdayz",
+  "birthday",
+  "HolidayMowers",
+  "holiday",
+  "birthday_pharaoh,birthday_jetpack,birthday_juggler,birthday_imp,birthday_barrelroller,birthday_mech_cone,birthday_cone_mech,birthday_troglobite,birthday_troglobite_2block,birthday_troglobite_1block,birthday_troglobite_basic,birthday_gargantuar",
+  true
+ ],
+ [
+  "BirthdayPvZ1Stage",
+  "Birthdayz (Pvz1)",
+  "birthday",
+  "HolidayMowers",
+  "holiday",
+  "birthday_pharaoh,birthday_jetpack,birthday_juggler,birthday_imp,birthday_barrelroller,birthday_mech_cone,birthday_cone_mech,birthday_troglobite,birthday_troglobite_2block,birthday_troglobite_1block,birthday_troglobite_basic,birthday_gargantuar",
+  true
+ ],
+ [
+  "ChildStage",
+  "Childrens Day",
+  "children_basic",
+  "HolidayMowers",
+  "holiday",
+  "children,children_imp,children_balloon,children_captain,children_football_mech,childrensday_imp,children_gargantuar",
+  true
+ ],
+ [
+  "SummerDayzStage",
+  "Summer Dayz",
+  "summer_basic",
+  "HolidayMowers",
+  "summer",
+  "summer,summer_bug,summer_explorer,summer_imp,summer_gargantuar,summer_shell_shield",
+  true
+ ],
+ [
+  "BigheadStage",
+  "Big Brainz",
+  "bighead",
+  "HolidayMowers",
+  "holiday",
+  "bighead_imp,bighead_gargantuar,bighead_newspaper,bighead_balloon,bighead_allstar,bighead_superfan,bighead_superfanimp,bighead_lostpilot,bighead_barrelroller",
+  true
+ ],
+ [
+  "BigheadOldStage",
+  "Big Brainz (Old)",
+  "bighead",
+  "HolidayMowers",
+  "holiday",
+  "bighead_imp,bighead_gargantuar,bighead_newspaper,bighead_balloon,bighead_allstar,bighead_superfan,bighead_superfanimp,bighead_lostpilot,bighead_barrelroller",
+  true
+ ],
+ [
+  "HalloweenStage",
+  "Lawn of Doom",
+  "halloween",
+  "HolidayMowers",
+  "holiday",
+  "halloween_imp,halloween_gargantuar,halloween_breakdancer,halloween_witch,halloween_relichunter_basic,halloween_octopus,halloween_breakdancer_rap,halloween_crow,halloween_ghost",
+  true
+ ],
+ [
+  "HeroesStage",
+  "Heroes Event Stage",
+  "hero",
+  "HolidayMowers",
+  "holiday",
+  "hero_electricboogaloo,hero_disco_mech,hero_jetpack_disco,hero_impfinity,hero_impfinity_zmech,hero_neptuna,hero_rustbolt,hero_superbrainz,hero_weaselhoarder,hero_weasel,galaxy_dodo,hero_dodo",
+  true
+ ],
+ [
+  "FoodStage",
+  "Food Fight",
+  "foodfight",
+  "HolidayMowers",
+  "holiday",
+  "foodfight_imp,foodfight_gargantuar,foodfight_overstuff,foodfight_protector,foodfight_chefster,foodfight_gobbler_king,foodfight_turkey",
+  true
+ ],
+ [
+  "XmasStage",
+  "Feastivus",
+  "feastivus",
+  "HolidayMowers",
+  "holiday",
+  "feastivus_imp,holiday_imp,feastivus_piano,feastivus_piano_nomusic,feastivus_swashbuckler,feastivus_swashbuckler_basic,feastivus_poncho,feastivus_poncho_plate,feastivus_poncho_no_plate,feastivus_camel_onehump,feastivus_camel_twohump,feastivus_camel_manyhump",
+  true
+ ],
+ [
+  "XmasNightStage",
+  "Feastivus (Night)",
+  "feastivus",
+  "HolidayMowers",
+  "holiday",
+  "feastivus_imp,holiday_imp,feastivus_piano,feastivus_piano_nomusic,feastivus_swashbuckler,feastivus_swashbuckler_basic,feastivus_poncho,feastivus_poncho_plate,feastivus_poncho_no_plate,feastivus_camel_onehump,feastivus_camel_twohump,feastivus_camel_manyhump",
+  true
+ ],
+ [
+  "MashupStage",
+  "Holiday Mashup",
+  "tutorial",
+  "HolidayMowers",
+  "holiday",
+  "duckytube,tutorial_imp,tutorial_gargantuar,modern_newspaper,newspaper_veteran,modern_balloon,tutorial_balloon,modern_allstar,invisighoul_allstar,modern_superfanimp,beach_fisherman_land,beach_fisherman_land_inz",
+  true
+ ],
+ [
+  "FrontLawnPirateStage",
+  "Front Lawn Pirate Seas Teaser",
+  "tutorial",
+  "FrontLawnMowers",
+  "modern",
+  "modern_newspaper,modern_balloon,modern_allstar",
+  true
+ ],
+ [
+  "FrontLawnWestStage",
+  "Front Lawn Wild West Teaser",
+  "tutorial",
+  "FrontLawnMowers",
+  "modern",
+  "modern_newspaper,modern_balloon,modern_allstar",
+  true
+ ],
+ [
+  "FrontLawnFutureStage",
+  "Front Lawn Far Future Teaser",
+  "tutorial",
+  "FrontLawnMowers",
+  "modern",
+  "modern_newspaper,modern_balloon,modern_allstar",
+  true
+ ],
+ [
+  "FrontLawnDarkStage",
+  "Front Lawn Dark Ages Teaser",
+  "tutorial",
+  "FrontLawnMowers",
+  "modern",
+  "modern_newspaper,modern_balloon,modern_allstar",
+  true
+ ],
+ [
+  "FrontLawnBeachStage",
+  "Front Lawn Big Wave Beach Teaser",
+  "tutorial",
+  "FrontLawnMowers",
+  "modern",
+  "modern_newspaper,modern_balloon,modern_allstar",
+  true
+ ],
+ [
+  "FrontLawnIceageStage",
+  "Front Lawn Frostbite Caves Teaser",
+  "tutorial",
+  "FrontLawnMowers",
+  "modern",
+  "modern_newspaper,modern_balloon,modern_allstar",
+  true
+ ],
+ [
+  "FrontLawnLostCityStage",
+  "Front Lawn Lost City Teaser",
+  "tutorial",
+  "FrontLawnMowers",
+  "modern",
+  "modern_newspaper,modern_balloon,modern_allstar",
+  true
+ ],
+ [
+  "FrontLawnEightiesStage",
+  "Front Lawn Neon Mixtape Tour Teaser",
+  "tutorial",
+  "FrontLawnMowers",
+  "modern",
+  "modern_newspaper,modern_balloon,modern_allstar",
+  true
+ ],
+ [
+  "FrontLawnDinoStage",
+  "Front Lawn Jurassic Marsh Teaser",
+  "tutorial",
+  "FrontLawnMowers",
+  "modern",
+  "modern_newspaper,modern_balloon,modern_allstar",
+  true
+ ],
+ [
+  "FrontLawnSteamTeaseStage",
+  "Front Lawn Steam Ages Teaser",
+  "tutorial",
+  "FrontLawnMowers",
+  "modern",
+  "modern_newspaper,modern_balloon,modern_allstar",
+  true
+ ],
+ [
+  "FrontLawnSteamStage",
+  "Front Lawn Steam Ages Teaser",
+  "tutorial",
+  "FrontLawnMowers",
+  "modern",
+  "modern_newspaper,modern_balloon,modern_allstar",
+  true
+ ],
+ [
+  "FrontLawnCarnivalStage",
+  "Front Lawn Caliginous Carnival Teaser",
+  "tutorial",
+  "FrontLawnMowers",
+  "modern",
+  "modern_newspaper,modern_balloon,modern_allstar",
+  true
+ ],
+ [
+  "FrontLawnRomanStage",
+  "Front Lawn Roman Gardens Teaser",
+  "tutorial",
+  "FrontLawnMowers",
+  "modern",
+  "modern_newspaper,modern_balloon,modern_allstar",
+  true
+ ],
+ [
+  "LunarDayStage",
+  "Lunar New Year (Day)",
+  "lunar",
+  "HolidayMowers",
+  "holiday",
+  "lunar_superfanimp,lunar_camel_onehump,lunar_camel_twohump,lunar_camel_manyhump,lunar_bandit_basic,lunar_relichunter_basic,lunar_imp,lunar_gargantuar,lunar_moneytree,lion_dance,lunar_lion_dance,lunar_lion_dancer",
+  true
+ ],
+ [
+  "LunarStage",
+  "Lunar New Year (Night)",
+  "lunar",
+  "HolidayMowers",
+  "holiday",
+  "lunar_superfanimp,lunar_camel_onehump,lunar_camel_twohump,lunar_camel_manyhump,lunar_bandit_basic,lunar_relichunter_basic,lunar_imp,lunar_gargantuar,lunar_moneytree,lion_dance,lunar_lion_dance,lunar_lion_dancer",
+  true
+ ],
+ [
+  "HarvestStage",
+  "Harvest",
+  "harvest",
+  "HolidayMowers",
+  "holiday",
+  "harvest_outhouse,harvest_pharaoh,harvest_pitchfork,harvest_excavator,harvest_eggshell,harvest_eggstealer,harvest_pterry,harvest_imp,harvest_gargantuar",
+  true
+ ],
+ [
+  "SportzballStage",
+  "Backyard Brain Bowl",
+  "sportzball",
+  "HolidayMowers",
+  "holiday",
+  "sportzball_foam,sportzball_buckethead,sportzball_wizard,sportzball_balloon,sportzball_imp,sportzball_gargantuar,sportzball_treadmill,sportzball_cardio,general_treadmill_phase3,sportzball_treadmill_var2,sportzball_cardio_var2,general_treadmill_phase1",
+  true
+ ],
+ [
+  "AnniversaryStage",
+  "Anniversary",
+  "tutorial",
+  "HolidayMowers",
+  "holiday",
+  "duckytube,tutorial_imp,tutorial_gargantuar,modern_newspaper,newspaper_veteran,modern_balloon,tutorial_balloon,modern_allstar,invisighoul_allstar,modern_superfanimp,beach_fisherman_land,beach_fisherman_land_inz",
+  true
+ ],
+ [
+  "SkyCityStage",
+  "Assault Airspace",
+  "skycity",
+  null,
+  "skycity",
+  "",
+  true
+ ],
+ [
+  "MeteorZStage",
+  "MeteorZ",
+  "hero",
+  "HolidayMowers",
+  "holiday",
+  "hero_electricboogaloo,hero_disco_mech,hero_jetpack_disco,hero_impfinity,hero_impfinity_zmech,hero_neptuna,hero_rustbolt,hero_superbrainz,hero_weaselhoarder,hero_weasel,galaxy_dodo,hero_dodo",
+  true
+ ],
+ [
+  "MarketNightsVetStage",
+  "Lunar Rainbow Market (spawn Rally Flag instead of Adept Flag when using flag override code)",
+  "servant",
+  "RainbowMarketMowers",
+  "market",
+  "servant_tea,servant_bell,servant_besom,plantagenet_wine",
+  true
+ ],
+ [
+  "MarketNightsEndlessStage",
+  "Lunar Rainbow Market (Endless)",
+  "servant",
+  "RainbowMarketMowers",
+  "market",
+  "servant_tea,servant_bell,servant_besom,plantagenet_wine",
+  true
+ ],
+ [
+  "FairyTaleStage",
+  "Fairytale Forest",
+  "fairytale",
+  "FairyTaleMowers",
+  "fairytale",
+  "fairytale_imp,fairytale_no_armed_gargantuar",
+  true
+ ],
+ [
+  "FairyTaleNightsStage",
+  "Fairytale Forest (Night)",
+  "fairytale",
+  "FairyTaleMowers",
+  "fairytale",
+  "fairytale_imp,fairytale_no_armed_gargantuar",
+  true
+ ],
+ [
+  "FairyTaleEndlessStage",
+  "Fairytale Forest (Endless)",
+  "fairytale",
+  "FairyTaleMowers",
+  "fairytale",
+  "fairytale_imp,fairytale_no_armed_gargantuar",
+  true
+ ],
+ [
+  "FairyTaleNightsEndlessStage",
+  "Fairytale Forest (Night, Endless)",
+  "fairytale",
+  "FairyTaleMowers",
+  "fairytale",
+  "fairytale_imp,fairytale_no_armed_gargantuar",
+  true
+ ],
+ [
+  "KingaversaryStage",
+  "King-a-versary",
+  "tutorial",
+  "HolidayMowers",
+  "holiday",
+  "duckytube,tutorial_imp,tutorial_gargantuar,modern_newspaper,newspaper_veteran,modern_balloon,tutorial_balloon,modern_allstar,invisighoul_allstar,modern_superfanimp,beach_fisherman_land,beach_fisherman_land_inz",
+  true
+ ],
+ [
+  "JoustStage",
+  "Arena",
+  "tutorial",
+  "JoustDarkMowers",
+  "dark",
+  "modern_newspaper,modern_balloon,modern_allstar",
+  true
+ ],
+ [
+  "ValentineEndlessStage",
+  "The Calamity Calendar Valenbrainz",
+  "valentines",
+  "HolidayMowers",
+  "holiday",
+  "valentines_imp,valentines_gargantuar,valentines_superfanimp,valentines_jane,valentines_balloon,summer_boombox,valentines_boombox,summer_boombox_ballad,valentines_boombox_ballad",
+  true
+ ],
+ [
+  "PaddysEndlessStage",
+  "The Calamity Calendar St. Patricks",
+  "stpatrick",
+  "HolidayMowers",
+  "holiday",
+  "leprachaun_imp,stpatrick_imp,stpatrick_gargantuar,stpatrick_gargantuar_metal,stpatrick_ra,leprachaun_dodo,stpatrick_dodo,stpatrick_glitter,stpatrick_glitter_pop,stpatrick_punk,stpatrick_punk_punk",
+  true
+ ],
+ [
+  "SpringEndlessStage",
+  "The Calamity Calendar Springening",
+  "spring",
+  "HolidayMowers",
+  "holiday",
+  "spring_imp,spring_imp_af,spring_camel_onehump,spring_camel_twohump,spring_camel_manyhump,spring_poncho,spring_poncho_plate,spring_poncho_no_plate,spring_wizard,spring_prospector,easter_troglobite,spring_troglobite",
+  true
+ ],
+ [
+  "BirthdayEndlessStage",
+  "The Calamity Calendar Birthdayz",
+  "birthday",
+  "HolidayMowers",
+  "holiday",
+  "birthday_pharaoh,birthday_jetpack,birthday_juggler,birthday_imp,birthday_barrelroller,birthday_mech_cone,birthday_cone_mech,birthday_troglobite,birthday_troglobite_2block,birthday_troglobite_1block,birthday_troglobite_basic,birthday_gargantuar",
+  true
+ ],
+ [
+  "ChildEndlessStage",
+  "The Calamity Calendar Childrens Day",
+  "children_basic",
+  "HolidayMowers",
+  "holiday",
+  "children,children_imp,children_balloon,children_captain,children_football_mech,childrensday_imp,children_gargantuar",
+  true
+ ],
+ [
+  "BigheadEndlessStage",
+  "The Calamity Calendar Big Brainz",
+  "bighead",
+  "HolidayMowers",
+  "holiday",
+  "bighead_imp,bighead_gargantuar,bighead_newspaper,bighead_balloon,bighead_allstar,bighead_superfan,bighead_superfanimp,bighead_lostpilot,bighead_barrelroller",
+  true
+ ],
+ [
+  "HalloweenEndlessStage",
+  "The Calamity Calendar Lawn of Doom",
+  "halloween",
+  "HolidayMowers",
+  "holiday",
+  "halloween_imp,halloween_gargantuar,halloween_breakdancer,halloween_witch,halloween_relichunter_basic,halloween_octopus,halloween_breakdancer_rap,halloween_crow,halloween_ghost",
+  true
+ ],
+ [
+  "HeroesEndlessStage",
+  "The Calamity Calendar Heroes Event",
+  "hero",
+  "HolidayMowers",
+  "holiday",
+  "hero_electricboogaloo,hero_disco_mech,hero_jetpack_disco,hero_impfinity,hero_impfinity_zmech,hero_neptuna,hero_rustbolt,hero_superbrainz,hero_weaselhoarder,hero_weasel,galaxy_dodo,hero_dodo",
+  true
+ ],
+ [
+  "FoodEndlessStage",
+  "The Calamity Calendar Food Fight",
+  "foodfight",
+  "HolidayMowers",
+  "holiday",
+  "foodfight_imp,foodfight_gargantuar,foodfight_overstuff,foodfight_protector,foodfight_chefster,foodfight_gobbler_king,foodfight_turkey",
+  true
+ ],
+ [
+  "SummerEndlessStage",
+  "The Calamity Calendar Summer Nights",
+  "summer_basic",
+  "HolidayMowers",
+  "summer",
+  "summer,summer_bug,summer_explorer,summer_imp,summer_gargantuar,summer_shell_shield",
+  true
+ ],
+ [
+  "XmasEndlessStage",
+  "The Calamity Calendar Feastivus",
+  "feastivus",
+  "HolidayMowers",
+  "holiday",
+  "feastivus_imp,holiday_imp,feastivus_piano,feastivus_piano_nomusic,feastivus_swashbuckler,feastivus_swashbuckler_basic,feastivus_poncho,feastivus_poncho_plate,feastivus_poncho_no_plate,feastivus_camel_onehump,feastivus_camel_twohump,feastivus_camel_manyhump",
+  true
+ ],
+ [
+  "MashupLevelGenStage",
+  "The Calamity Calendar Holiday Mashup",
+  "tutorial",
+  "HolidayMowers",
+  "holiday",
+  "duckytube,tutorial_imp,tutorial_gargantuar,modern_newspaper,newspaper_veteran,modern_balloon,tutorial_balloon,modern_allstar,invisighoul_allstar,modern_superfanimp,beach_fisherman_land,beach_fisherman_land_inz",
+  true
+ ],
+ [
+  "FrontLawnFutureLevelGenStage",
+  "Inzanity Front Lawn Far Future Teaser",
+  "tutorial",
+  "FrontLawnMowers",
+  "modern",
+  "modern_newspaper,modern_balloon,modern_allstar",
+  true
+ ],
+ [
+  "FrontLawnDarkLevelGenStage",
+  "Inzanity Front Lawn Dark Ages Teaser",
+  "tutorial",
+  "FrontLawnMowers",
+  "modern",
+  "modern_newspaper,modern_balloon,modern_allstar",
+  true
+ ],
+ [
+  "FrontLawnBeachLevelGenStage",
+  "Inzanity Front Lawn Big Wave Beach Teaser",
+  "tutorial",
+  "FrontLawnMowers",
+  "modern",
+  "modern_newspaper,modern_balloon,modern_allstar",
+  true
+ ],
+ [
+  "FrontLawnIceageLevelGenStage",
+  "Inzanity Front Lawn Frostbite Caves Teaser",
+  "tutorial",
+  "FrontLawnMowers",
+  "modern",
+  "modern_newspaper,modern_balloon,modern_allstar",
+  true
+ ],
+ [
+  "FrontLawnLostCityLevelGenStage",
+  "Inzanity Front Lawn Lost City Teaser",
+  "tutorial",
+  "FrontLawnMowers",
+  "modern",
+  "modern_newspaper,modern_balloon,modern_allstar",
+  true
+ ],
+ [
+  "FrontLawnEightiesLevelGenStage",
+  "Inzanity Front Lawn Neon Mixtape Tour Teaser",
+  "tutorial",
+  "FrontLawnMowers",
+  "modern",
+  "modern_newspaper,modern_balloon,modern_allstar",
+  true
+ ],
+ [
+  "FrontLawnDinoLevelGenStage",
+  "Inzanity Front Lawn Jurassic Marsh Teaser",
+  "tutorial",
+  "FrontLawnMowers",
+  "modern",
+  "modern_newspaper,modern_balloon,modern_allstar",
+  true
+ ],
+ [
+  "FrontLawnSteamLevelGenStage",
+  "Inzanity Front Lawn Steam Ages Teaser",
+  "tutorial",
+  "FrontLawnMowers",
+  "modern",
+  "modern_newspaper,modern_balloon,modern_allstar",
+  true
+ ],
+ [
+  "FrontLawnCarnivalLevelGenStage",
+  "Inzanity Front Lawn Caliginous Carnival Teaser",
+  "tutorial",
+  "FrontLawnMowers",
+  "modern",
+  "modern_newspaper,modern_balloon,modern_allstar",
+  true
+ ]
 ];
 const randomSpecials=[...new Set(randomWorlds.flatMap(w=>w[5].split(",")))];
-let randomSettings={variant:"vanilla",world:"random",seed:"",difficulty:"normal",minFlags:1,maxFlags:4,minInterval:7,maxInterval:10,minPoints:100,maxPoints:300,minIncrement:100,maxIncrement:300,minPF:0,maxPF:7,minSpecial:2,maxSpecial:4,poolMode:"mixed",customPool:"",sun:50,events:true,terrain:true,mowers:true,dropSun:"auto",eventChance:33,levelNum:1,name:""};
+let randomSettings={variant:"vanilla",world:"random",seed:"",difficulty:"normal",minFlags:1,maxFlags:4,minInterval:7,maxInterval:10,minPoints:100,maxPoints:300,minIncrement:100,maxIncrement:300,minPF:0,maxPF:7,minSpecial:2,maxSpecial:4,poolMode:"mixed",customPool:"",sun:50,events:true,terrain:true,mowers:true,mowerMode:"auto",dropSun:"auto",eventChance:33,levelNum:1,name:""};
 let randomPreview=null;
 function seededRandom(seed){let s=2166136261;for(let i=0;i<seed.length;i++){s^=seed.charCodeAt(i);s=Math.imul(s,16777619)}return()=>{s=(s+0x6D2B79F5)|0;let t=Math.imul(s^s>>>15,1|s);t^=t+Math.imul(t^t>>>7,61|t);return ((t^t>>>14)>>>0)/4294967296}}
 function randomBuild(cfg,db){
@@ -131,7 +1019,7 @@ function randomBuild(cfg,db){
  let sun=Number(cfg.sun),chance=Number(cfg.eventChance),num=Number(cfg.levelNum);if(!Number.isInteger(sun)||sun<0||sun>100000||!Number.isInteger(num)||num<1||num>9999||!Number.isFinite(chance)||chance<0||chance>100)throw Error("Invalid starting sun, level number or event chance");
  let name=cfg.name.trim()||stage[1]+" "+num,modules=["StandardIntro","ZombiesDeadWinCon","DefaultZombieWinCondition"].map(mr);
  if(cfg.dropSun==="yes"||(cfg.dropSun==="auto"&&stage[4]!=="dark"))modules.push(mr("DefaultSunDropper"));
- if(cfg.mowers&&stage[3])modules.push(mr(stage[3]));
+ const mowerList=(isRF?db.rf:db.vanilla)["Lawn Mowers"]||[]; const mowerIds=mowerList.map(e=>e.id); const mowerMode=cfg.mowerMode??(cfg.mowers?"auto":"none"); const mower=mowerMode==="auto"?stage[3]:mowerMode==="random"?(mowerIds.length?pick(mowerIds):null):mowerMode==="none"?null:mowerMode; if(mower){if(!mowerIds.includes(mower))throw Error("Mower unavailable for selected game: "+mower);modules.push(mr(mower));}
  let objects=[{objclass:"LevelDefinition",objdata:{Name:name,Description:"Randomized level",LevelNumber:num,StartingSun:sun,Loot:mr("DefaultLoot"),StageModule:mr(stage[0]),NormalPresentTable:"egypt_normal_01",ShinyPresentTable:"egypt_shiny_01",Modules:modules}}];
  const add=(n,c,data,asModule=false)=>{objects.push({aliases:[n],objclass:c,objdata:data});if(asModule)modules.push(ref(n));return ref(n)};
  add("SeedBank","SeedBankProperties",{SelectionMethod:"chooser"},true);
@@ -165,7 +1053,7 @@ function randomBuild(cfg,db){
  if(!eventCount)waves=[];
  add("WaveManager","WaveManagerProperties",{FlagWaveInterval:interval,WaveCount:total,SuppressFlagZombie:false,Waves:waves});
  let document={"#comment":(stage[0]==="WestStage"?"cowboy":stage[0].replace(/Stage$/,"").toLowerCase())+num,objects,version:1};
- return {document,seed,stage:stage[1],flags,interval,total,points,increment,pf,pool,eventCount,terrainCount,variant:cfg.variant};
+ return {document,seed,mower,stage:stage[1],flags,interval,total,points,increment,pf,pool,eventCount,terrainCount,variant:cfg.variant};
 }
 function randomizerPanel(){
  let c=randomSettings,isRF=c.variant==="rf",worlds=randomWorlds.filter(w=>!w[6]||isRF);
@@ -175,9 +1063,9 @@ function randomizerPanel(){
  const check=(label,key)=>'<label style="display:flex;align-items:center;gap:8px"><input type="checkbox" data-rkey="'+key+'" '+(c[key]?"checked":"")+' style="width:auto">'+esc(label)+'</label>';
  let range=(title,a,b,min,max)=>'<div class="item"><b>'+title+'</b><div class="fields">'+number("Min",a,min,max)+number("Max",b,min,max)+'</div></div>';
  let p=randomPreview;
- panel('<h2>Randomizer</h2><p class="muted">Generate a new escalation-based level, separate from the native LevelGen configuration. Preview it before opening in the editor.</p><div class="fields">'+select("Game variant","variant",[["vanilla","Vanilla · RTON"],["rf","Reflourished · JSON"]])+select("Stage","world",[["random","Random stage"],...worlds.map(w=>[w[0],w[1]])])+select("Difficulty preset","difficulty",[["easy","Easy"],["normal","Normal"],["hard","Hard"],["chaos","Chaos"],["custom","Custom"]])+input("Random seed (blank = fresh)","seed")+number("Level number","levelNum",1,9999)+input("Level name (optional)","name")+'</div><h3>Escalation settings</h3><div class="fields">'+range("Flags","minFlags","maxFlags",1,20)+range("Waves per flag","minInterval","maxInterval",1,30)+range("Starting wave points","minPoints","maxPoints",0,100000)+range("Points gained per wave","minIncrement","maxIncrement",0,100000)+range("Plant food count","minPF","maxPF",0,1000)+range("Special zombie types","minSpecial","maxSpecial",0,100)+'</div><h3>Zombie selection</h3><div class="fields">'+select("Pool","poolMode",[["mixed","Cross-world mixed"],["world","Stage-specific"],["custom","Custom IDs"]])+number("Starting sun","sun",0,100000)+select("Sun drops","dropSun",[["auto","World default"],["yes","Enabled"],["no","Disabled"]])+'</div>'+(c.poolMode==="custom"?'<label>Zombie IDs (spaces or commas)<textarea data-rkey="customPool">'+esc(c.customPool)+'</textarea></label><label>Add zombie from catalog<input id="rngz" list="rng-z-list"></label><datalist id="rng-z-list">'+((isRF?catalog.rf.Zombies:catalog.vanilla.Zombies)||[]).map(e=>'<option value="'+esc(e.id)+'">'+esc(e.name)+'</option>').join("")+'</datalist><button id="rngzadd">Add ID</button>':'')+'<h3>World mechanics</h3><div class="fields">'+check("Random initial terrain","terrain")+check("World-specific wave events","events")+check("Lawn mowers (if mapped)","mowers")+number("Extra event chance (%)","eventChance",0,100)+'</div><p class="muted">Flag waves also receive supported events. Reflourished includes additional stages, Imp Rain and brickhead pools. Untested combinations may require adjustments.</p><div class="row"><button class="primary" id="rnggenerate" '+(!catalogReady?"disabled":"")+'>Generate preview</button><button id="rngnewseed">New seed</button></div>'+(p?'<hr><h3>Generated preview</h3><div class="stats"><div class="stat"><b>'+p.total+'</b>Waves</div><div class="stat"><b>'+p.eventCount+'</b>Events</div><div class="stat"><b>'+p.pool.length+'</b>Zombie types</div></div><p>'+esc(p.stage)+' · '+p.flags+' flags × '+p.interval+' waves · '+p.points+' starting points · +'+p.increment+' per wave · '+p.pf+' plant food · '+p.terrainCount+' terrain placements</p><p class="muted">Seed: '+esc(p.seed)+' · '+(p.variant==="rf"?"Reflourished":"Vanilla")+'</p><p>'+p.pool.map(esc).join(", ")+'</p><div class="row"><button class="primary" id="rngopen">Open in editor</button><button id="rngdownload">Export generated level</button><button id="rngcopyseed">Reuse seed</button></div>':''));
+ panel('<h2>Randomizer</h2><p class="muted">Generate a new escalation-based level, separate from the native LevelGen configuration. Preview it before opening in the editor.</p><div class="fields">'+select("Game variant","variant",[["vanilla","Vanilla · RTON"],["rf","Reflourished · JSON"]])+select("Stage","world",[["random","Random stage"],...worlds.map(w=>[w[0],w[1]])])+select("Difficulty preset","difficulty",[["easy","Easy"],["normal","Normal"],["hard","Hard"],["chaos","Chaos"],["custom","Custom"]])+input("Random seed (blank = fresh)","seed")+number("Level number","levelNum",1,9999)+input("Level name (optional)","name")+'</div><h3>Escalation settings</h3><div class="fields">'+range("Flags","minFlags","maxFlags",1,20)+range("Waves per flag","minInterval","maxInterval",1,30)+range("Starting wave points","minPoints","maxPoints",0,100000)+range("Points gained per wave","minIncrement","maxIncrement",0,100000)+range("Plant food count","minPF","maxPF",0,1000)+range("Special zombie types","minSpecial","maxSpecial",0,100)+'</div><h3>Zombie selection</h3><div class="fields">'+select("Pool","poolMode",[["mixed","Cross-world mixed"],["world","Stage-specific"],["custom","Custom IDs"]])+number("Starting sun","sun",0,100000)+select("Sun drops","dropSun",[["auto","World default"],["yes","Enabled"],["no","Disabled"]])+'</div>'+(c.poolMode==="custom"?'<label>Zombie IDs (spaces or commas)<textarea data-rkey="customPool">'+esc(c.customPool)+'</textarea></label><label>Add zombie from catalog<input id="rngz" list="rng-z-list"></label><datalist id="rng-z-list">'+((isRF?catalog.rf.Zombies:catalog.vanilla.Zombies)||[]).map(e=>'<option value="'+esc(e.id)+'">'+esc(e.name)+'</option>').join("")+'</datalist><button id="rngzadd">Add ID</button>':'')+'<h3>World mechanics</h3><div class="fields">'+check("Random initial terrain","terrain")+check("World-specific wave events","events")+select("Lawn mowers","mowerMode",[["auto","Automatic · stage matching"],["random","Random mower"],["none","No mowers"],...((isRF?catalog.rf:catalog.vanilla)?.["Lawn Mowers"]||[]).map(e=>[e.id,e.name+" · "+e.id])])+number("Extra event chance (%)","eventChance",0,100)+'</div><p class="muted">Flag waves also receive supported events. Reflourished includes additional stages, Imp Rain and brickhead pools. Untested combinations may require adjustments.</p><div class="row"><button class="primary" id="rnggenerate" '+(!catalogReady?"disabled":"")+'>Generate preview</button><button id="rngnewseed">New seed</button></div>'+(p?'<hr><h3>Generated preview</h3><div class="stats"><div class="stat"><b>'+p.total+'</b>Waves</div><div class="stat"><b>'+p.eventCount+'</b>Events</div><div class="stat"><b>'+p.pool.length+'</b>Zombie types</div></div><p>'+esc(p.stage)+' · Mowers: '+esc(p.mower||'None')+' · '+p.flags+' flags × '+p.interval+' waves · '+p.points+' starting points · +'+p.increment+' per wave · '+p.pf+' plant food · '+p.terrainCount+' terrain placements</p><p class="muted">Seed: '+esc(p.seed)+' · '+(p.variant==="rf"?"Reflourished":"Vanilla")+'</p><p>'+p.pool.map(esc).join(", ")+'</p><div class="row"><button class="primary" id="rngopen">Open in editor</button><button id="rngdownload">Export generated level</button><button id="rngcopyseed">Reuse seed</button></div>':''));
  const profiles={easy:[1,2,5,7,50,100,25,75,2,4,1,2,100,15],normal:[1,4,7,10,100,300,100,300,0,7,2,4,50,33],hard:[2,4,8,12,200,400,200,400,0,4,3,6,25,50],chaos:[3,5,8,12,300,600,300,700,0,3,5,10,0,85]};
- $("panel").querySelectorAll("[data-rkey]").forEach(e=>e.onchange=()=>{let k=e.dataset.rkey;c[k]=e.type==="checkbox"?e.checked:e.type==="number"?Number(e.value):e.value;if(k==="variant"){if(!randomWorlds.some(w=>w[0]===c.world&&(!w[6]||c.variant==="rf")))c.world="random";randomPreview=null;render()}else if(k==="difficulty"){if(profiles[c.difficulty])["minFlags","maxFlags","minInterval","maxInterval","minPoints","maxPoints","minIncrement","maxIncrement","minPF","maxPF","minSpecial","maxSpecial","sun","eventChance"].forEach((key,i)=>c[key]=profiles[c.difficulty][i]);randomPreview=null;render()}else if(k==="poolMode"){randomPreview=null;render()}else{if(e.type==="number"&&k!=="levelNum")c.difficulty="custom";randomPreview=null;let sel=$("panel").querySelector('[data-rkey="difficulty"]');if(sel)sel.value=c.difficulty;for(let id of ["rngopen","rngdownload","rngcopyseed"])if($(id))$(id).disabled=true}});
+ $("panel").querySelectorAll("[data-rkey]").forEach(e=>e.onchange=()=>{let k=e.dataset.rkey;c[k]=e.type==="checkbox"?e.checked:e.type==="number"?Number(e.value):e.value;if(k==="variant"){if(!["auto","random","none"].includes(c.mowerMode))c.mowerMode="auto";if(!randomWorlds.some(w=>w[0]===c.world&&(!w[6]||c.variant==="rf")))c.world="random";randomPreview=null;render()}else if(k==="difficulty"){if(profiles[c.difficulty])["minFlags","maxFlags","minInterval","maxInterval","minPoints","maxPoints","minIncrement","maxIncrement","minPF","maxPF","minSpecial","maxSpecial","sun","eventChance"].forEach((key,i)=>c[key]=profiles[c.difficulty][i]);randomPreview=null;render()}else if(k==="poolMode"){randomPreview=null;render()}else{if(e.type==="number"&&k!=="levelNum")c.difficulty="custom";randomPreview=null;let sel=$("panel").querySelector('[data-rkey="difficulty"]');if(sel)sel.value=c.difficulty;for(let id of ["rngopen","rngdownload","rngcopyseed"])if($(id))$(id).disabled=true}});
  button("rngzadd",()=>{let id=$("rngz").value.trim();if(id){c.customPool=[c.customPool,id].filter(Boolean).join(", ");randomPreview=null;render()}});
  button("rngnewseed",()=>{c.seed=Math.random().toString(36).slice(2)+Date.now().toString(36);randomPreview=null;render()});
  button("rnggenerate",()=>{try{randomPreview=randomBuild(c,catalog);render();status("Generated "+randomPreview.total+" waves")}catch(e){status("Randomizer: "+e.message)}});
