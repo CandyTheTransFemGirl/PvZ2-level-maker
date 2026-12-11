@@ -201,6 +201,55 @@ waves=function(){let m=manager(),e=escalationFor(m);if(!m||!e)return manualWaves
  $("panel").querySelectorAll("[data-escremove]").forEach(x=>x.onclick=()=>change(()=>{row.splice(+x.dataset.escremove,1);if(m.Waves.every(a=>!a.length))m.Waves=[]}));
 };
 
+
+/* Cream of the Crop: native Escalation, seeded reinforcement selections. */
+randomSettings.cream=false;
+const creamBaseBuild=randomBuild;
+function creamEligible(e){
+ const id=e.id||"", name=e.name||"", group=e.group||"";
+ return /^[a-z][a-z0-9_]*$/.test(id) &&
+ !/^(phase|starting|second|third|fourth|fifth|sixth|seventh|eighth|nineth|ninth|tenth|final)$/.test(id) &&
+ !/unused|do not use|broken|buggy/i.test(e.warning||"") &&
+ !/zomboss|unused|ambush spawners|misc zombies/i.test(group) &&
+ !/miniboss|zomboss|caketank|cake.?tank|mult.?plicity|multimp|cardio|treadmill|wealth.?god|endlesswealth|zombert|mashup_arcade|brainstorm|hero_professor|hero_crystalskull|hero_zmech|zoyboss|cream of the crop|shikaisen|giganturkey|_phase[0-9]|dummy|almanac|consultant|spawner|_template_|_death|_rocket|_projectile/i.test(id+" "+name) &&
+ !/\b(segment|helper|not placeable|not spawnable)\b/i.test(name);
+}
+function creamBuild(cfg,db){
+ const seed=String(cfg.seed||Math.random().toString(36).slice(2)+Date.now().toString(36));
+ const rng=seededRandom(seed+"|cream");
+ const ids=[...new Set(db.rf.Zombies.filter(creamEligible).map(e=>e.id))];
+ const draw=(source,n)=>{const a=[...source],out=[];while(a.length&&out.length<n)out.push(a.splice(Math.floor(rng()*a.length),1)[0]);return out};
+ const count=Math.max(9,Math.min(100,Number(cfg.maxSpecial)||12));
+ const pool=draw(ids,count);
+ if(pool.length<9)throw Error("Not enough eligible RFL zombie types");
+ const allies=draw(pool,9);
+ const c={...cfg,variant:"rf",seed,poolMode:"custom",customPool:pool.join(","),world:cfg.world,events:false,terrain:false,sun:cfg.sun,name:cfg.name.trim()||"Cream of the Crop: Randomized"};
+ // Avoid water and missing-ground layouts for the fixed boss and its formation.
+ if(c.world==="random")c.world=draw(randomWorlds.filter(w=>!["beach","pirate"].includes(w[4])).map(w=>w[0]),1)[0];
+ if(["BeachStage","PirateStage"].includes(c.world))throw Error("Choose a full-ground stage for Cream's summon formations");
+ const p=creamBaseBuild(c,db),o=p.document.objects,l=o.find(x=>x.objclass==="LevelDefinition").objdata;
+ const moves=["walk","heal","attack_melee","attack_ranged","summon_phalanx","summon_wedge"].map(x=>"zoybeanpod_miniboss_"+x);
+ o.find(x=>x.objclass==="SeedBankProperties").objdata={SelectionMethod:"preset",PresetPlantList:moves.map(PlantType=>({PlantType,Level:-1}))};
+ l.ResourceGroupNames=["ZombieZoybeanPodTrogMinibossGroup","PlantAkee","EffectsPowerCards"];
+ l.AudioGroupNames=["ZombieZoybeanPodTrogMinibossAudio","ZombieIceAgeTroglobiteAudio","PlantZoybeanPodAudio"];
+ const formation=(kind,types,offsets,random)=>({ActivateBy:"zoybeanpod_miniboss_summon_"+kind,AudioToPlay:"Play_Zomb_Zoybee_Cream_Summon_"+(kind==="wedge"?"Large":"Small"),SpawnTypenames:types,SpawnOffsets:offsets.map(([x,y])=>({x,y})),SpawnMirrored:types.map(()=>false),RandomizeSpawnOffsets:random,Hypnotized:true});
+ o.push({aliases:["ZoybossTemplate1Props"],objclass:"ZoybossPropertySheet",objdata:{
+ ArtCenter:{x:100,y:130},AttackRect:{mHeight:95,mWidth:20,mX:15,mY:0},CanBePlantTossedStrong:false,CanBePlantTossedWeak:false,CanSpawnPlantFood:true,ArmDropFraction:-1,SkipHeadDropState:true,Cost:150,EatDPS:100,GroundTrackName:"ground_swatch",HitRect:{mHeight:95,mWidth:32,mX:10,mY:10},Hitpoints:1500,WalkPixelsPerSecond:140,MeleeDamage:1500,RangedProjectile:"RTID(ZombieZoybeanPodMinibossProjectileDefault@ProjectileTypes)",HealAmount:750,ScaledProps:["Hitpoints","EatDPS"].map(Key=>({Arg1:1.3,Arg2:0.05,Formula:"standard",Key})).concat(["Speed","WavePointCost"].map(Key=>({Formula:"constant",Key}))),ShadowOffset:{x:0,y:0,z:1.2},Summons:[formation("wedge",allies.slice(0,6),[[70,0],[45,0],[0,76],[0,-76],[-64,76],[-64,-76]],false),formation("phalanx",allies.slice(6),[[-64,76],[-64,0],[-64,-76]],true)],Speed:0.16,WavePointCost:450,Weight:4000,ZombieStats:[{Type:"toughness",Value:"toughness5"},{Type:"speed",Value:"speed1"}]}});
+ o.push({aliases:["RomanMinigameModule"],objclass:"RomanMinigameModuleProps",objdata:{BossTypeName:"zoyboss_template_1",BossColumn:1,BossRow:2}});
+ l.Modules.push(ref("RomanMinigameModule"));l.Description="Randomized Cream of the Crop";p.allies=allies;return p;
+}
+randomBuild=function(cfg,db){return cfg.cream?creamBuild(cfg,db):creamBaseBuild(cfg,db)};
+const creamPanelBase=randomizerPanel;
+randomizerPanel=function(){
+ creamPanelBase();
+ const root=$("panel"),box=document.createElement("div");
+ box.className="item";
+ const p=randomPreview;
+ box.innerHTML='<label class="row"><input type="checkbox" id="creamMode" '+(randomSettings.cream?'checked':'')+'> Cream of the Crop (Reflourished)</label><p class="muted">Native Escalation, six original abilities, randomized wedge and phalanx reinforcements. Hypnosis field is experimental. Full-ground stages only; pool size uses maximum special zombie setting (minimum 9).</p>'+(p?.allies?'<p>Wedge: '+p.allies.slice(0,6).map(esc).join(", ")+'</p><p>Phalanx: '+p.allies.slice(6).map(esc).join(", ")+'</p>':'');
+ root.insertBefore(box,root.children[1]||null);
+ $("creamMode").onchange=e=>{randomSettings.cream=e.target.checked;if(randomSettings.cream){randomSettings.variant="rf";randomSettings.world="random";randomSettings.sun=500;randomSettings.maxSpecial=18;}randomPreview=null;render()};
+};
+
 render();status("Ready · loading game catalogs");
 loadCatalog();
 </script></body></html>
